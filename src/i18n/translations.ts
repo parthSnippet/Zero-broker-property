@@ -35,7 +35,6 @@ export interface TranslationDictionary {
     home: string;
   };
   home: {
-    heroEyebrow: string;
     heroTitlePrefix: string;
     heroTitleAccent: string;
     heroSubtitle: string;
@@ -277,7 +276,6 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'Home',
     },
     home: {
-      heroEyebrow: 'Anand & Vallabh Vidyanagar · 100% Owner-Direct',
       heroTitlePrefix: 'Find Your Perfect Property.',
       heroTitleAccent: 'Directly From Owners.',
       heroSubtitle:
@@ -538,7 +536,6 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'હોમ',
     },
     home: {
-      heroEyebrow: 'આણંદ અને વલ્લભ વિદ્યાનગર · ૧૦૦% માલિક સાથે સીધો સંપર્ક',
       heroTitlePrefix: 'તમારી પસંદની પ્રોપર્ટી શોધો.',
       heroTitleAccent: 'સીધા માલિક પાસેથી.',
       heroSubtitle:
@@ -796,7 +793,6 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'होम',
     },
     home: {
-      heroEyebrow: 'आणंद और वल्लभ विद्यानगर · 100% मालिक से सीधा संपर्क',
       heroTitlePrefix: 'अपनी परफेक्ट प्रॉपर्टी खोजें।',
       heroTitleAccent: 'सीधे मालिकों से।',
       heroSubtitle:
