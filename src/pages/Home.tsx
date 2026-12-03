@@ -192,7 +192,7 @@ export const Home: React.FC = () => {
 
   return (
     <div>
-      {/* 1. Hero Section & Dynamic Property Search */}
+      {/* 1. hero Section & Dynamic Property Search */}
       <section className="border-b border-[#E5E7EB] bg-white">
         <div className="zbp-container py-8 sm:py-10 lg:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
