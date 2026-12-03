@@ -1,0 +1,58 @@
+import type { DemoAccount } from '../types/auth.ts';
+
+export const STATIC_DEMO_OTP = '123456';
+
+export const DEMO_ACCOUNTS: DemoAccount[] = [
+  {
+    id: 'USR-301',
+    name: 'Aarav Joshi',
+    email: 'seeker@zerobroker.demo',
+    password: 'Demo@123',
+    phone: '+91 97240 22112',
+    role: 'seeker',
+    locality: 'Vallabh Vidyanagar',
+    verificationLevel: 'L1',
+    title: 'Property Seeker · BVM Student',
+    description: 'Explore saved properties, direct owner enquiries, scheduled visits, and roommate matches.',
+    dashboardPath: '/seeker',
+  },
+  {
+    id: 'OWN-201',
+    name: 'Rameshbhai Patel',
+    email: 'owner@zerobroker.demo',
+    password: 'Demo@123',
+    phone: '+91 98250 44418',
+    role: 'owner',
+    locality: 'Vallabh Vidyanagar',
+    verificationLevel: 'L2',
+    title: 'Property Owner · Verified Landlord',
+    description: 'Manage your listings, launch the 8-step property wizard, reply to leads, and update PG beds.',
+    dashboardPath: '/owner',
+  },
+  {
+    id: 'ADM-001',
+    name: 'Priya Nair',
+    email: 'admin@zerobroker.demo',
+    password: 'Demo@123',
+    phone: '+91 98240 10001',
+    role: 'admin',
+    locality: 'Sardar Ganj',
+    verificationLevel: 'L4',
+    title: 'Administrator · Trust & Operations Lead',
+    description: 'Moderate listings, review owner documents & walkthrough videos, manage users and reports.',
+    dashboardPath: '/admin',
+  },
+  {
+    id: 'AGT-401',
+    name: 'Chirag Parmar',
+    email: 'agent@zerobroker.demo',
+    password: 'Demo@123',
+    phone: '+91 98245 77812',
+    role: 'agent',
+    locality: 'V V Nagar',
+    verificationLevel: 'L4',
+    title: 'Field Agent · Anand Verifier',
+    description: 'Run on-site GPS check-ins, physical checklists, site photos, and L4 verification submissions.',
+    dashboardPath: '/agent',
+  },
+];
