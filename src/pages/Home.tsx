@@ -197,9 +197,6 @@ export const Home: React.FC = () => {
         <div className="zbp-container py-8 sm:py-10 lg:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#F26522] mb-2">
-                {t.home.heroEyebrow}
-              </p>
               <h1 className="font-display text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold text-[#111111] leading-[1.12] tracking-tight text-balance">
                 {t.home.heroTitlePrefix}{' '}
                 <span className="text-[#F26522] block sm:inline">{t.home.heroTitleAccent}</span>
