@@ -277,7 +277,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     },
     home: {
       heroTitlePrefix: 'Find Your Perfect Property.',
-      heroTitleAccent: 'directly From Owners.',
+      heroTitleAccent: 'Directly From Owners.',
       heroSubtitle:
         'Buy, rent or find your next room without brokers. Explore properties and connect directly with owners across Anand with zero commission.',
       exploreAll: 'Explore All Listings',
