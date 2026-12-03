@@ -90,7 +90,8 @@ export const SeekerProfile: React.FC = () => {
             <CheckCircle2 className="w-5 h-5 text-[#F26522] shrink-0" />
             <div>
               <div className="font-display text-sm font-bold text-[#111111]">
-                {user?.name || 'Aarav Joshi'} · {user?.email}
+                {user?.name || 'Aarav Joshi'}
+                {user?.email ? ` · ${user.email}` : ''}
               </div>
               <div className="text-xs text-[#6B7280]">
                 {user?.locality || 'Vallabh Vidyanagar'} · Mobile {user?.phone}

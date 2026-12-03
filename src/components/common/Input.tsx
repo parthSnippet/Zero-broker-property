@@ -2,6 +2,7 @@ import React from 'react';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  requiredMark?: boolean;
   error?: string;
   helperText?: string;
   icon?: React.ReactNode;
@@ -13,6 +14,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 export const Input: React.FC<InputProps> = ({
   label,
+  requiredMark = false,
   error,
   helperText,
   icon,
@@ -35,6 +37,11 @@ export const Input: React.FC<InputProps> = ({
           className="block text-xs font-medium text-[#6B7280] mb-1.5"
         >
           {label}
+          {requiredMark && (
+            <span className="text-red-600 font-bold ml-0.5" aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
       <div className="relative flex items-stretch">

@@ -8,7 +8,6 @@ import {
   EyeOff,
   Lock,
   LogOut,
-  Mail,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
@@ -21,7 +20,12 @@ import {
   ROLE_LABELS,
   ROLE_ROUTE_PERMISSIONS,
 } from '../routes/routeConfig';
-import { validateEmail, validatePassword } from '../utils/validators';
+import {
+  normalizeIndianMobile10,
+  sanitizeDigitsOnly,
+  validateMobileNumber,
+  validatePassword,
+} from '../utils/validators';
 import { UserRole } from '../types/marketplace';
 import { BrandLogo } from '../components/common/UIPrimitives';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
@@ -60,21 +64,22 @@ export const Login: React.FC = () => {
 
   const demoAccounts = authService.getDemoAccounts();
 
-  const [email, setEmail] = useState(
-    intentParam === 'owner' ? 'owner@zerobroker.demo' : 'seeker@zerobroker.demo'
+  const [phone, setPhone] = useState(
+    intentParam === 'owner' ? '9825044418' : '9724022112'
   );
   const [password, setPassword] = useState('Demo@123');
   const [showPassword, setShowPassword] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
-  const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({});
+  const [fieldErrors, setFieldErrors] = useState<{ phone?: string; password?: string }>({});
+  const [touched, setTouched] = useState<{ phone?: boolean; password?: boolean }>({});
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const validateFields = (nextEmail = email, nextPassword = password) => {
-    const errors: { email?: string; password?: string } = {};
-    const emailErr = validateEmail(nextEmail);
+  const validateFields = (nextPhone = phone, nextPassword = password) => {
+    const errors: { phone?: string; password?: string } = {};
+    const cleanedPhone = sanitizeDigitsOnly(nextPhone, 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
     const passErr = validatePassword(nextPassword);
-    if (emailErr) errors.email = emailErr;
+    if (phoneErr) errors.phone = phoneErr;
     if (passErr) errors.password = passErr;
     return errors;
   };
@@ -82,7 +87,7 @@ export const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setTouched({ email: true, password: true });
+    setTouched({ phone: true, password: true });
 
     const errors = validateFields();
     setFieldErrors(errors);
@@ -92,7 +97,8 @@ export const Login: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const result = await login({ email, password });
+      const cleanedPhone = sanitizeDigitsOnly(phone, 10);
+      const result = await login({ phone: cleanedPhone, password });
       if (!result.success || !result.user) {
         if (result.fieldErrors) {
           setFieldErrors((prev) => ({ ...prev, ...result.fieldErrors }));
@@ -215,35 +221,39 @@ export const Login: React.FC = () => {
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
             <Input
-              label={t.auth.emailLabel}
-              type="email"
+              label={t.auth.mobileLabel}
+              requiredMark
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
               required
-              value={email}
+              prefixText="+91"
+              value={phone}
               onChange={(e) => {
-                const val = e.target.value;
-                setEmail(val);
-                if (touched.email) {
+                const digitsOnly = sanitizeDigitsOnly(e.target.value, 10);
+                setPhone(digitsOnly);
+                if (touched.phone) {
                   setFieldErrors((prev) => ({
                     ...prev,
-                    email: validateEmail(val) || undefined,
+                    phone: validateMobileNumber(digitsOnly) || undefined,
                   }));
                 }
               }}
               onBlur={() => {
-                setTouched((prev) => ({ ...prev, email: true }));
+                setTouched((prev) => ({ ...prev, phone: true }));
                 setFieldErrors((prev) => ({
                   ...prev,
-                  email: validateEmail(email) || undefined,
+                  phone: validateMobileNumber(sanitizeDigitsOnly(phone, 10)) || undefined,
                 }));
               }}
-              error={fieldErrors.email}
-              placeholder="seeker@zerobroker.demo"
-              icon={<Mail className="w-4 h-4" />}
+              error={fieldErrors.phone}
+              placeholder="9724022112"
             />
 
             <div className="space-y-2.5">
               <Input
                 label={t.auth.passwordLabel}
+                requiredMark
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
@@ -321,12 +331,13 @@ export const Login: React.FC = () => {
             Explore Every Role Instantly
           </h2>
           <p className="mt-1 text-xs text-[#6B7280] leading-relaxed">
-            Use the visible credentials below in the login form, or click any role card for instant one-click login into that role&apos;s protected dashboard.
+            Use the visible mobile credentials below in the login form, or click any role card for instant one-click login into that role&apos;s protected dashboard.
           </p>
 
           <div className="mt-5 space-y-3">
             {demoAccounts.map((acc) => {
               const isCurrent = user?.role === acc.role;
+              const mobile10 = sanitizeDigitsOnly(normalizeIndianMobile10(acc.phone), 10);
               return (
                 <div
                   key={acc.role}
@@ -352,8 +363,8 @@ export const Login: React.FC = () => {
 
                   <div className="mt-3 p-2.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                     <div>
-                      <span className="text-[#6B7280]">Email:</span>{' '}
-                      <strong className="text-[#111111]">{acc.email}</strong>
+                      <span className="text-[#6B7280]">Mobile:</span>{' '}
+                      <strong className="text-[#111111]">{mobile10}</strong>
                     </div>
                     <div>
                       <span className="text-[#6B7280]">Pass:</span>{' '}
@@ -366,7 +377,7 @@ export const Login: React.FC = () => {
                       variant="outline"
                       size="small"
                       onClick={() => {
-                        setEmail(acc.email);
+                        setPhone(mobile10);
                         setPassword(acc.password);
                         setFieldErrors({});
                         setError('');

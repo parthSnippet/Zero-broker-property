@@ -112,7 +112,7 @@ export const OwnerProfile: React.FC = () => {
               <Input
                 label="Account Email"
                 disabled
-                value={user?.email || 'owner@zerobroker.demo'}
+                value={user ? user.email || 'Not provided' : 'owner@zerobroker.demo'}
               />
               <Input
                 label="Masked Mobile"

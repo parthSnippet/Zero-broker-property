@@ -2,7 +2,7 @@ import { handleStaticApiRequest } from './staticApiFallback';
 
 // In-memory token store only — never persisted in localStorage or sessionStorage
 let inMemoryAccessToken: string | null = null;
-let inMemoryEmailVerificationToken: string | null = null;
+let inMemoryMobileVerificationToken: string | null = null;
 
 export function setAccessToken(token: string | null): void {
   inMemoryAccessToken = token;
@@ -12,12 +12,12 @@ export function getAccessToken(): string | null {
   return inMemoryAccessToken;
 }
 
-export function setEmailVerificationToken(token: string | null): void {
-  inMemoryEmailVerificationToken = token;
+export function setMobileVerificationToken(token: string | null): void {
+  inMemoryMobileVerificationToken = token;
 }
 
-export function getEmailVerificationToken(): string | null {
-  return inMemoryEmailVerificationToken;
+export function getMobileVerificationToken(): string | null {
+  return inMemoryMobileVerificationToken;
 }
 
 export interface ApiResponse<T = Record<string, unknown>> {

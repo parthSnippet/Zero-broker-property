@@ -19,16 +19,17 @@ import {
 import type { AuthUser } from './src/types/auth.ts';
 import type { AnandLocality, Property, UserRole } from './src/types/marketplace.ts';
 import {
+  normalizeIndianMobile10,
   sanitizeDigitsOnly,
   sanitizeText,
   validateAppealPayload,
   validateChatMessagePayload,
   validateContactPayload,
-  validateEmail,
-  validateEmailOtp,
   validateEnquiryPayload,
   validateFieldResultPayload,
   validateLoginPayload,
+  validateMobileNumber,
+  validateMobileOtp,
   validateModerationNotePayload,
   validatePropertyPayload,
   validateRegisterPayload,
@@ -64,7 +65,8 @@ interface OtpRecord {
 interface TokenPayload {
   sub: string;
   role: UserRole;
-  purpose: 'session' | 'email_otp';
+  purpose: 'session' | 'mobile_otp';
+  phone?: string;
   email?: string;
   jti: string;
   exp: number;
@@ -157,6 +159,7 @@ function toPublicUser(record: ServerUserRecord): AuthUser {
 }
 
 // In-memory server stores (seeded at boot with scrypt password hashes)
+const usersByPhone = new Map<string, ServerUserRecord>();
 const usersByEmail = new Map<string, ServerUserRecord>();
 const usersById = new Map<string, ServerUserRecord>();
 const otpStore = new Map<string, OtpRecord>();
@@ -171,6 +174,7 @@ let propertiesStore: Property[] = INITIAL_PROPERTIES.map((p) => ({
 const dynamicSitemapRoutes = new Map<string, DynamicSitemapRoute>();
 
 for (const acc of DEMO_ACCOUNTS) {
+  const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(acc.phone), 10);
   const rec: ServerUserRecord = {
     id: acc.id,
     name: acc.name,
@@ -183,7 +187,10 @@ for (const acc of DEMO_ACCOUNTS) {
     passwordHash: hashPassword(acc.password),
     status: 'Active',
   };
-  usersByEmail.set(rec.email, rec);
+  usersByPhone.set(cleanedPhone, rec);
+  if (rec.email) {
+    usersByEmail.set(rec.email, rec);
+  }
   usersById.set(rec.id, rec);
 }
 
@@ -320,23 +327,25 @@ async function startServer(): Promise<void> {
   });
 
   // ============================================================
-  // AUTH & EMAIL OTP ENDPOINTS (Server-Side Validation + Crypto)
+  // AUTH & MOBILE OTP ENDPOINTS (Server-Side Validation + Crypto)
   // ============================================================
 
   app.post('/api/auth/send-otp', authRateLimiter, (req, res) => {
-    const emailInput = typeof req.body?.email === 'string' ? req.body.email : '';
-    const emailErr = validateEmail(emailInput);
-    if (emailErr) {
+    const phoneInput = typeof req.body?.phone === 'string' ? req.body.phone : '';
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(phoneInput), 10);
+    const phoneErr = /[a-zA-Z]/.test(phoneInput)
+      ? 'Mobile number must contain numbers only (no letters or special characters).'
+      : validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
       res.status(400).json({
         success: false,
-        error: emailErr,
-        fieldErrors: { email: emailErr },
+        error: phoneErr,
+        fieldErrors: { phone: phoneErr },
       });
       return;
     }
 
-    const normalizedEmail = emailInput.trim().toLowerCase();
-    otpStore.set(normalizedEmail, {
+    otpStore.set(cleanedPhone, {
       code: STATIC_DEMO_OTP,
       expiresAt: Date.now() + 10 * 60 * 1000,
       attempts: 0,
@@ -345,55 +354,57 @@ async function startServer(): Promise<void> {
 
     res.json({
       success: true,
-      message: `Verification OTP sent to ${normalizedEmail}. Use demo code ${STATIC_DEMO_OTP}.`,
+      message: `Verification OTP sent to +91 ${cleanedPhone}. Use demo code ${STATIC_DEMO_OTP}.`,
     });
   });
 
   app.post('/api/auth/verify-otp', authRateLimiter, (req, res) => {
-    const emailInput = typeof req.body?.email === 'string' ? req.body.email : '';
+    const phoneInput = typeof req.body?.phone === 'string' ? req.body.phone : '';
     const otpInput = typeof req.body?.otp === 'string' ? req.body.otp : '';
 
-    const emailErr = validateEmail(emailInput);
-    if (emailErr) {
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(phoneInput), 10);
+    const phoneErr = /[a-zA-Z]/.test(phoneInput)
+      ? 'Mobile number must contain numbers only (no letters or special characters).'
+      : validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
       res.status(400).json({
         success: false,
         valid: false,
-        error: emailErr,
-        fieldErrors: { email: emailErr },
+        error: phoneErr,
+        fieldErrors: { phone: phoneErr },
       });
       return;
     }
 
-    const otpErr = validateEmailOtp(otpInput);
+    const otpErr = validateMobileOtp(otpInput);
     if (otpErr) {
       res.status(400).json({
         success: false,
         valid: false,
         error: otpErr,
-        fieldErrors: { emailOtp: otpErr },
+        fieldErrors: { mobileOtp: otpErr },
       });
       return;
     }
 
-    const normalizedEmail = emailInput.trim().toLowerCase();
-    const record = otpStore.get(normalizedEmail);
+    const record = otpStore.get(cleanedPhone);
     if (!record) {
       res.status(400).json({
         success: false,
         valid: false,
-        error: 'Please request a fresh Email OTP first.',
-        fieldErrors: { emailOtp: 'No active OTP found for this email.' },
+        error: 'Please request a fresh Mobile OTP first.',
+        fieldErrors: { mobileOtp: 'No active OTP found for this mobile number.' },
       });
       return;
     }
 
     if (Date.now() > record.expiresAt) {
-      otpStore.delete(normalizedEmail);
+      otpStore.delete(cleanedPhone);
       res.status(400).json({
         success: false,
         valid: false,
-        error: 'Email OTP has expired. Please request a new code.',
-        fieldErrors: { emailOtp: 'OTP expired. Resend a new code.' },
+        error: 'Mobile OTP has expired. Please request a new code.',
+        fieldErrors: { mobileOtp: 'OTP expired. Resend a new code.' },
       });
       return;
     }
@@ -402,8 +413,8 @@ async function startServer(): Promise<void> {
       res.status(429).json({
         success: false,
         valid: false,
-        error: 'Too many invalid OTP attempts. Please request a new Email OTP.',
-        fieldErrors: { emailOtp: 'Maximum OTP attempts exceeded.' },
+        error: 'Too many invalid OTP attempts. Please request a new Mobile OTP.',
+        fieldErrors: { mobileOtp: 'Maximum OTP attempts exceeded.' },
       });
       return;
     }
@@ -414,21 +425,21 @@ async function startServer(): Promise<void> {
       res.status(400).json({
         success: false,
         valid: false,
-        error: `Invalid Email OTP. Enter ${STATIC_DEMO_OTP} sent to your email address.`,
+        error: `Invalid Mobile OTP. Enter ${STATIC_DEMO_OTP} sent to your mobile number.`,
         fieldErrors: {
-          emailOtp: `Invalid Email OTP. Enter ${STATIC_DEMO_OTP}.`,
+          mobileOtp: `Invalid Mobile OTP. Enter ${STATIC_DEMO_OTP}.`,
         },
       });
       return;
     }
 
     record.verified = true;
-    const emailVerificationToken = signToken(
+    const mobileVerificationToken = signToken(
       {
-        sub: normalizedEmail,
+        sub: cleanedPhone,
         role: 'seeker',
-        purpose: 'email_otp',
-        email: normalizedEmail,
+        purpose: 'mobile_otp',
+        phone: cleanedPhone,
       },
       15 * 60
     );
@@ -436,8 +447,8 @@ async function startServer(): Promise<void> {
     res.json({
       success: true,
       valid: true,
-      message: `Email OTP ${STATIC_DEMO_OTP} verified successfully.`,
-      emailVerificationToken,
+      message: `Mobile OTP ${STATIC_DEMO_OTP} verified successfully.`,
+      mobileVerificationToken,
     });
   });
 
@@ -452,29 +463,30 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const normalizedEmail = String(req.body.email).trim().toLowerCase();
-    const cleanedPhone = sanitizeDigitsOnly(String(req.body.phone), 10);
+    const normalizedEmail =
+      typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(String(req.body.phone)), 10);
 
-    // Server-side Email OTP verification enforcement
-    const otpRecord = otpStore.get(normalizedEmail);
+    // Server-side Mobile OTP verification enforcement
+    const otpRecord = otpStore.get(cleanedPhone);
     const verificationToken =
-      typeof req.body.emailVerificationToken === 'string' ? req.body.emailVerificationToken : '';
+      typeof req.body.mobileVerificationToken === 'string' ? req.body.mobileVerificationToken : '';
     const tokenPayload = verifyToken(verificationToken);
 
     const isServerOtpVerified =
       Boolean(otpRecord && otpRecord.verified && Date.now() <= otpRecord.expiresAt) &&
       Boolean(
         tokenPayload &&
-          tokenPayload.purpose === 'email_otp' &&
-          tokenPayload.email === normalizedEmail
+          tokenPayload.purpose === 'mobile_otp' &&
+          tokenPayload.phone === cleanedPhone
       );
 
     if (!isServerOtpVerified) {
       res.status(403).json({
         success: false,
-        error: 'Server verification failed: Email OTP must be verified before registration.',
+        error: 'Server verification failed: Mobile OTP must be verified before registration.',
         fieldErrors: {
-          emailOtp: 'Email verification with OTP is required before creating an account.',
+          mobileOtp: 'Mobile verification with OTP is required before creating an account.',
         },
       });
       return;
@@ -492,7 +504,18 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    if (usersByEmail.has(normalizedEmail)) {
+    if (usersByPhone.has(cleanedPhone)) {
+      res.status(409).json({
+        success: false,
+        error: 'An account with this mobile number already exists. Please sign in instead.',
+        fieldErrors: {
+          phone: 'This mobile number is already registered.',
+        },
+      });
+      return;
+    }
+
+    if (normalizedEmail && usersByEmail.has(normalizedEmail)) {
       res.status(409).json({
         success: false,
         error: 'An account with this email already exists. Please sign in instead.',
@@ -523,12 +546,21 @@ async function startServer(): Promise<void> {
       status: 'Active',
     };
 
-    usersByEmail.set(newRecord.email, newRecord);
+    usersByPhone.set(cleanedPhone, newRecord);
+    if (newRecord.email) {
+      usersByEmail.set(newRecord.email, newRecord);
+    }
     usersById.set(newRecord.id, newRecord);
-    otpStore.delete(normalizedEmail);
+    otpStore.delete(cleanedPhone);
 
     const accessToken = signToken(
-      { sub: newRecord.id, role: newRecord.role, purpose: 'session', email: newRecord.email },
+      {
+        sub: newRecord.id,
+        role: newRecord.role,
+        purpose: 'session',
+        phone: cleanedPhone,
+        email: newRecord.email,
+      },
       8 * 60 * 60
     );
 
@@ -550,14 +582,14 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const normalizedEmail = String(req.body.email).trim().toLowerCase();
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(String(req.body.phone)), 10);
     const password = String(req.body.password);
-    const record = usersByEmail.get(normalizedEmail);
+    const record = usersByPhone.get(cleanedPhone);
 
     if (!record || !verifyPassword(password, record.passwordHash)) {
       res.status(401).json({
         success: false,
-        error: 'Invalid email or password. Use one of the demo accounts listed on this page.',
+        error: 'Invalid mobile number or password. Use one of the demo accounts listed on this page.',
       });
       return;
     }
@@ -571,7 +603,13 @@ async function startServer(): Promise<void> {
     }
 
     const accessToken = signToken(
-      { sub: record.id, role: record.role, purpose: 'session', email: record.email },
+      {
+        sub: record.id,
+        role: record.role,
+        purpose: 'session',
+        phone: cleanedPhone,
+        email: record.email,
+      },
       8 * 60 * 60
     );
 
@@ -593,7 +631,10 @@ async function startServer(): Promise<void> {
     }
 
     const demoAcc = DEMO_ACCOUNTS.find((a) => a.role === role);
-    const record = demoAcc ? usersByEmail.get(demoAcc.email.toLowerCase()) : undefined;
+    const cleanedPhone = demoAcc
+      ? sanitizeDigitsOnly(normalizeIndianMobile10(demoAcc.phone), 10)
+      : '';
+    const record = cleanedPhone ? usersByPhone.get(cleanedPhone) : undefined;
     if (!record) {
       res.status(404).json({
         success: false,
@@ -603,7 +644,13 @@ async function startServer(): Promise<void> {
     }
 
     const accessToken = signToken(
-      { sub: record.id, role: record.role, purpose: 'session', email: record.email },
+      {
+        sub: record.id,
+        role: record.role,
+        purpose: 'session',
+        phone: cleanedPhone,
+        email: record.email,
+      },
       8 * 60 * 60
     );
 

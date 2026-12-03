@@ -21,9 +21,9 @@ import { ANAND_LOCALITIES, STATIC_DEMO_OTP } from '../mock';
 import { getDashboardRouteForRole } from '../routes/routeConfig';
 import {
   sanitizeDigitsOnly,
-  validateEmail,
-  validateEmailOtp,
   validateMobileNumber,
+  validateMobileOtp,
+  validateOptionalEmail,
   validatePassword,
   validateRequired,
 } from '../utils/validators';
@@ -42,7 +42,7 @@ interface RegisterErrors {
   email?: string;
   phone?: string;
   password?: string;
-  emailOtp?: string;
+  mobileOtp?: string;
   ageConfirmed?: string;
   consentAccepted?: string;
   appeal?: string;
@@ -53,24 +53,24 @@ export const Register: React.FC = () => {
   const initialRole = searchParams.get('role') === 'owner' ? 'owner' : 'seeker';
   const nextTarget = searchParams.get('next');
 
-  const { register, sendEmailOtp, verifyOtp } = useAuth();
+  const { register, sendMobileOtp, verifyMobileOtp } = useAuth();
   const { t } = useLanguage();
   const { submitReportOrAppeal, pushToast } = useMarketplace();
   const navigate = useNavigate();
 
   const [role, setRole] = useState<'seeker' | 'owner'>(initialRole);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [locality, setLocality] = useState<AnandLocality>('Vallabh Vidyanagar');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [ageConfirmed, setAgeConfirmed] = useState(true);
   const [consentAccepted, setConsentAccepted] = useState(true);
 
-  const [otpSentToEmail, setOtpSentToEmail] = useState<string | null>(null);
+  const [otpSentToPhone, setOtpSentToPhone] = useState<string | null>(null);
   const [otpInput, setOtpInput] = useState('');
-  const [emailVerified, setEmailVerified] = useState(false);
+  const [mobileVerified, setMobileVerified] = useState(false);
   const [otpFeedback, setOtpFeedback] = useState<{ valid: boolean; message: string } | null>(null);
 
   const [fieldErrors, setFieldErrors] = useState<RegisterErrors>({});
@@ -81,18 +81,21 @@ export const Register: React.FC = () => {
   const [appealText, setAppealText] = useState('');
   const [appealSent, setAppealSent] = useState(false);
 
-  const handleSendEmailOtp = async () => {
-    const emailErr = validateEmail(email);
-    if (emailErr) {
-      setFieldErrors((prev) => ({ ...prev, email: emailErr }));
-      setOtpFeedback({ valid: false, message: 'Enter a valid email address first to receive OTP.' });
+  const handleSendMobileOtp = async () => {
+    const cleanedPhone = sanitizeDigitsOnly(phone, 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
+      setFieldErrors((prev) => ({ ...prev, phone: phoneErr }));
+      setOtpFeedback({
+        valid: false,
+        message: 'Enter a valid 10-digit mobile number first to receive OTP.',
+      });
       return;
     }
 
-    const normalized = email.trim().toLowerCase();
     setOtpLoading(true);
     try {
-      const res = await sendEmailOtp(normalized);
+      const res = await sendMobileOtp(cleanedPhone);
       if (!res.success) {
         if (res.fieldErrors) {
           setFieldErrors((prev) => ({ ...prev, ...res.fieldErrors }));
@@ -100,48 +103,53 @@ export const Register: React.FC = () => {
         setOtpFeedback({ valid: false, message: res.message });
         return;
       }
-      setOtpSentToEmail(normalized);
-      setEmailVerified(false);
+      setOtpSentToPhone(cleanedPhone);
+      setMobileVerified(false);
       setOtpInput('');
-      setFieldErrors((prev) => ({ ...prev, email: undefined, emailOtp: undefined }));
+      setFieldErrors((prev) => ({ ...prev, phone: undefined, mobileOtp: undefined }));
       setOtpFeedback({
         valid: false,
         message: res.message,
       });
-      pushToast('Email Verification OTP Sent', `Demo code for ${normalized}: ${STATIC_DEMO_OTP}`, 'info');
+      pushToast(
+        'Mobile Verification OTP Sent',
+        `Demo code for +91 ${cleanedPhone}: ${STATIC_DEMO_OTP}`,
+        'info'
+      );
     } finally {
       setOtpLoading(false);
     }
   };
 
-  const handleVerifyEmailOtp = async (overrideOtp?: string) => {
-    const emailErr = validateEmail(email);
-    if (emailErr) {
-      setFieldErrors((prev) => ({ ...prev, email: emailErr }));
+  const handleVerifyMobileOtp = async (overrideOtp?: string) => {
+    const cleanedPhone = sanitizeDigitsOnly(phone, 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
+      setFieldErrors((prev) => ({ ...prev, phone: phoneErr }));
       return;
     }
     const candidateOtp = overrideOtp ?? otpInput;
-    const otpFormatErr = validateEmailOtp(candidateOtp);
+    const otpFormatErr = validateMobileOtp(candidateOtp);
     if (otpFormatErr) {
-      setFieldErrors((prev) => ({ ...prev, emailOtp: otpFormatErr }));
+      setFieldErrors((prev) => ({ ...prev, mobileOtp: otpFormatErr }));
       setOtpFeedback({ valid: false, message: otpFormatErr });
-      setEmailVerified(false);
+      setMobileVerified(false);
       return;
     }
 
     setOtpLoading(true);
     try {
-      const result = await verifyOtp(email.trim().toLowerCase(), candidateOtp);
+      const result = await verifyMobileOtp(cleanedPhone, candidateOtp);
       setOtpFeedback({ valid: result.valid, message: result.message });
-      setEmailVerified(result.valid);
+      setMobileVerified(result.valid);
       if (result.valid) {
-        setFieldErrors((prev) => ({ ...prev, emailOtp: undefined }));
-        pushToast('Email verified', `${email.trim().toLowerCase()} is verified by server.`);
+        setFieldErrors((prev) => ({ ...prev, mobileOtp: undefined }));
+        pushToast('Mobile number verified', `+91 ${cleanedPhone} is verified by server.`);
       } else {
         setFieldErrors((prev) => ({
           ...prev,
           ...(result.fieldErrors || {}),
-          emailOtp: result.message,
+          mobileOtp: result.message,
         }));
       }
     } finally {
@@ -155,17 +163,19 @@ export const Register: React.FC = () => {
     const nameErr = validateRequired(name, 'Full Name', 2);
     if (nameErr) nextErrors.name = nameErr;
 
-    const emailErr = validateEmail(email);
-    if (emailErr) nextErrors.email = emailErr;
-
-    const phoneErr = validateMobileNumber(phone);
+    const cleanedPhone = sanitizeDigitsOnly(phone, 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
     if (phoneErr) nextErrors.phone = phoneErr;
+
+    const emailErr = validateOptionalEmail(email);
+    if (emailErr) nextErrors.email = emailErr;
 
     const passErr = validatePassword(password);
     if (passErr) nextErrors.password = passErr;
 
-    if (!emailVerified || otpSentToEmail !== email.trim().toLowerCase()) {
-      nextErrors.emailOtp = 'Email verification with OTP is required before creating an account.';
+    if (!mobileVerified || otpSentToPhone !== cleanedPhone) {
+      nextErrors.mobileOtp =
+        'Mobile number verification with OTP is required before creating an account.';
     }
 
     if (!ageConfirmed) {
@@ -188,7 +198,7 @@ export const Register: React.FC = () => {
     setFieldErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
-      setError('Please complete all required fields and verify your email with OTP.');
+      setError('Please complete all mandatory fields and verify your mobile number with OTP.');
       return;
     }
 
@@ -202,12 +212,12 @@ export const Register: React.FC = () => {
     try {
       const res = await register({
         name: name.trim(),
-        email: email.trim().toLowerCase(),
+        email: email.trim() ? email.trim().toLowerCase() : undefined,
         phone: cleanedPhone,
         password,
         role,
         locality,
-        otpVerified: emailVerified,
+        otpVerified: mobileVerified,
         ageConfirmed,
         consentAccepted,
       });
@@ -302,39 +312,52 @@ export const Register: React.FC = () => {
           </Link>
         </div>
 
-        <div>
-          <span className="text-xs font-semibold text-[#F26522]">
-            Zero Brokerage · Direct Owner &amp; Seeker Onboarding
-          </span>
-          <h1 className="mt-1 font-display text-2xl font-bold text-[#111111]">
-            {t.auth.createAccountTitle}
-          </h1>
-          <p className="mt-1 text-sm text-[#6B7280]">{t.auth.createAccountSubtitle}</p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-xs font-semibold text-[#F26522]">
+              Zero Brokerage · Direct Owner &amp; Seeker Onboarding
+            </span>
+            <h1 className="mt-1 font-display text-2xl font-bold text-[#111111]">
+              {t.auth.createAccountTitle}
+            </h1>
+            <p className="mt-1 text-sm text-[#6B7280]">{t.auth.createAccountSubtitle}</p>
+          </div>
+          <p className="text-xs text-[#6B7280]">
+            <span className="text-red-600 font-bold">*</span> Mandatory fields (Email is optional)
+          </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          {(
-            [
-              { id: 'seeker', label: 'I want to Find a Home / PG', sub: 'Property Seeker' },
-              { id: 'owner', label: 'I want to List / Sell Property', sub: 'Property Owner' },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setRole(item.id)}
-              className={`p-4 rounded-xl border text-left transition-colors ${
-                role === item.id
-                  ? 'border-[#F26522] bg-[#FFF3EC]'
-                  : 'border-[#E5E7EB] bg-white hover:border-[#F26522]/60'
-              }`}
-            >
-              <div className="text-xs font-semibold text-[#F26522]">{item.sub}</div>
-              <div className="mt-0.5 font-display text-sm font-bold text-[#111111]">
-                {item.label}
-              </div>
-            </button>
-          ))}
+        <div className="mt-6">
+          <span className="block text-xs font-medium text-[#6B7280] mb-2">
+            Account Type
+            <span className="text-red-600 font-bold ml-0.5" aria-hidden="true">
+              *
+            </span>
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {(
+              [
+                { id: 'seeker', label: 'I want to Find a Home / PG', sub: 'Property Seeker' },
+                { id: 'owner', label: 'I want to List / Sell Property', sub: 'Property Owner' },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setRole(item.id)}
+                className={`p-4 rounded-xl border text-left transition-colors ${
+                  role === item.id
+                    ? 'border-[#F26522] bg-[#FFF3EC]'
+                    : 'border-[#E5E7EB] bg-white hover:border-[#F26522]/60'
+                }`}
+              >
+                <div className="text-xs font-semibold text-[#F26522]">{item.sub}</div>
+                <div className="mt-0.5 font-display text-sm font-bold text-[#111111]">
+                  {item.label}
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
 
         {error && (
@@ -397,6 +420,10 @@ export const Register: React.FC = () => {
                     onClick={() => {
                       setBlockedMode(false);
                       setPhone('9825011223');
+                      setMobileVerified(false);
+                      setOtpSentToPhone(null);
+                      setOtpInput('');
+                      setOtpFeedback(null);
                       setFieldErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
                   >
@@ -410,7 +437,8 @@ export const Register: React.FC = () => {
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
-                label="Full Name *"
+                label="Full Name"
+                requiredMark
                 required
                 value={name}
                 onChange={(e) => {
@@ -427,31 +455,8 @@ export const Register: React.FC = () => {
               />
 
               <Input
-                label="Email Address *"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setEmail(val);
-                  if (emailVerified || otpSentToEmail) {
-                    setEmailVerified(false);
-                    setOtpSentToEmail(null);
-                    setOtpInput('');
-                    setOtpFeedback(null);
-                  }
-                  setFieldErrors((prev) => ({
-                    ...prev,
-                    email: validateEmail(val) || undefined,
-                  }));
-                }}
-                error={fieldErrors.email}
-                placeholder="name@example.com"
-                icon={<Mail className="w-4 h-4" />}
-              />
-
-              <Input
-                label="10-Digit Mobile Number * (Numbers Only)"
+                label="10-Digit Mobile Number (Numbers Only)"
+                requiredMark
                 type="tel"
                 inputMode="numeric"
                 maxLength={10}
@@ -461,28 +466,53 @@ export const Register: React.FC = () => {
                 onChange={(e) => {
                   const digitsOnly = sanitizeDigitsOnly(e.target.value, 10);
                   setPhone(digitsOnly);
+                  if (mobileVerified || otpSentToPhone) {
+                    setMobileVerified(false);
+                    setOtpSentToPhone(null);
+                    setOtpInput('');
+                    setOtpFeedback(null);
+                  }
                   setFieldErrors((prev) => ({
                     ...prev,
                     phone: validateMobileNumber(digitsOnly) || undefined,
                   }));
                 }}
                 error={fieldErrors.phone}
-                helperText="Digits only (10 digits). Try 9999900000 to test broker block."
+                helperText="Used as your primary login ID. Try 9999900000 to test broker block."
                 placeholder="9825011223"
               />
 
               <Select
                 label="Primary Anand Locality"
+                requiredMark
+                required
                 value={locality}
                 onChange={(e) => setLocality(e.target.value as AnandLocality)}
                 options={ANAND_LOCALITIES.map((loc) => ({ value: loc, label: loc }))}
               />
+
+              <Input
+                label="Email Address (Optional)"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setEmail(val);
+                  setFieldErrors((prev) => ({
+                    ...prev,
+                    email: validateOptionalEmail(val) || undefined,
+                  }));
+                }}
+                error={fieldErrors.email}
+                placeholder="name@example.com (optional)"
+                icon={<Mail className="w-4 h-4" />}
+              />
             </div>
 
-            {/* Mandatory Email OTP Verification */}
+            {/* Mandatory Mobile OTP Verification */}
             <div
               className={`p-4 rounded-xl border space-y-3 ${
-                emailVerified
+                mobileVerified
                   ? 'bg-emerald-50/70 border-emerald-200'
                   : 'bg-[#F7F7F5] border-[#E5E7EB]'
               }`}
@@ -491,38 +521,43 @@ export const Register: React.FC = () => {
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#111111]">
                   <ShieldCheck
                     className={`w-4 h-4 ${
-                      emailVerified ? 'text-emerald-600' : 'text-[#F26522]'
+                      mobileVerified ? 'text-emerald-600' : 'text-[#F26522]'
                     }`}
                   />
-                  <span>Mandatory Email Verification with OTP</span>
+                  <span>
+                    Mandatory Mobile Verification with OTP
+                    <span className="text-red-600 font-bold ml-0.5" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
                 </div>
-                {emailVerified ? (
+                {mobileVerified ? (
                   <Badge variant="success" size="sm">
-                    Email Verified ✓
+                    Mobile Verified ✓
                   </Badge>
                 ) : (
                   <Badge variant="orange" size="sm">
-                    Demo Email OTP: {STATIC_DEMO_OTP}
+                    Demo Mobile OTP: {STATIC_DEMO_OTP}
                   </Badge>
                 )}
               </div>
 
               <p className="text-xs text-[#6B7280]">
-                Verify your email address with a 6-digit OTP to prevent fake accounts and bot signups.
+                Verify your 10-digit mobile number with a 6-digit OTP to prevent fake accounts and bot signups.
               </p>
 
               <div className="flex flex-wrap items-start gap-2">
                 <Button
-                  variant={otpSentToEmail ? 'outline' : 'primary'}
+                  variant={otpSentToPhone ? 'outline' : 'primary'}
                   size="medium"
                   disabled={otpLoading}
-                  onClick={handleSendEmailOtp}
+                  onClick={handleSendMobileOtp}
                   icon={<Send className="w-3.5 h-3.5" />}
                 >
-                  {otpLoading ? 'Sending...' : otpSentToEmail ? 'Resend Email OTP' : 'Send Email OTP'}
+                  {otpLoading ? 'Sending...' : otpSentToPhone ? 'Resend Mobile OTP' : 'Send Mobile OTP'}
                 </Button>
 
-                {otpSentToEmail && !emailVerified && (
+                {otpSentToPhone && !mobileVerified && (
                   <>
                     <div className="flex-1 min-w-[160px]">
                       <Input
@@ -534,9 +569,9 @@ export const Register: React.FC = () => {
                           const digits = sanitizeDigitsOnly(e.target.value, 6);
                           setOtpInput(digits);
                           setOtpFeedback(null);
-                          setFieldErrors((prev) => ({ ...prev, emailOtp: undefined }));
+                          setFieldErrors((prev) => ({ ...prev, mobileOtp: undefined }));
                         }}
-                        error={fieldErrors.emailOtp}
+                        error={fieldErrors.mobileOtp}
                         placeholder="6-digit OTP (123456)"
                         icon={<KeyRound className="w-4 h-4" />}
                         className="font-mono tracking-widest"
@@ -546,9 +581,9 @@ export const Register: React.FC = () => {
                       variant="secondary"
                       size="medium"
                       disabled={otpLoading}
-                      onClick={() => handleVerifyEmailOtp()}
+                      onClick={() => handleVerifyMobileOtp()}
                     >
-                      Verify Email OTP
+                      Verify Mobile OTP
                     </Button>
                     <Button
                       variant="outline"
@@ -556,7 +591,7 @@ export const Register: React.FC = () => {
                       disabled={otpLoading}
                       onClick={() => {
                         setOtpInput(STATIC_DEMO_OTP);
-                        void handleVerifyEmailOtp(STATIC_DEMO_OTP);
+                        void handleVerifyMobileOtp(STATIC_DEMO_OTP);
                       }}
                     >
                       Fill {STATIC_DEMO_OTP}
@@ -565,8 +600,8 @@ export const Register: React.FC = () => {
                 )}
               </div>
 
-              {fieldErrors.emailOtp && !otpSentToEmail && (
-                <p className="text-xs font-medium text-red-700">{fieldErrors.emailOtp}</p>
+              {fieldErrors.mobileOtp && !otpSentToPhone && (
+                <p className="text-xs font-medium text-red-700">{fieldErrors.mobileOtp}</p>
               )}
               {otpFeedback && (
                 <p
@@ -582,7 +617,8 @@ export const Register: React.FC = () => {
             {/* Password + Strength Meter */}
             <div className="space-y-2.5">
               <Input
-                label="Password *"
+                label="Password"
+                requiredMark
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
@@ -624,7 +660,12 @@ export const Register: React.FC = () => {
                     }}
                     className="mt-0.5 w-4 h-4 accent-[#F26522]"
                   />
-                  <span>I confirm that I am 18 years of age or older.</span>
+                  <span>
+                    I confirm that I am 18 years of age or older.
+                    <span className="text-red-600 font-bold ml-1" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
                 </label>
                 {fieldErrors.ageConfirmed && (
                   <p className="mt-1 text-xs font-medium text-red-700">
@@ -646,6 +687,9 @@ export const Register: React.FC = () => {
                   />
                   <span>
                     I declare that I am not a commission broker and accept ZERO BROKER PROPERTY&apos;s Privacy Policy &amp; Terms.
+                    <span className="text-red-600 font-bold ml-1" aria-hidden="true">
+                      *
+                    </span>
                   </span>
                 </label>
                 {fieldErrors.consentAccepted && (

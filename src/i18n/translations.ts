@@ -35,6 +35,7 @@ export interface TranslationDictionary {
     home: string;
   };
   home: {
+    heroEyebrow: string;
     heroTitlePrefix: string;
     heroTitleAccent: string;
     heroSubtitle: string;
@@ -213,6 +214,7 @@ export interface TranslationDictionary {
     signInTitle: string;
     signInSubtitle: string;
     emailLabel: string;
+    mobileLabel: string;
     passwordLabel: string;
     signInButton: string;
     verifying: string;
@@ -276,6 +278,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'Home',
     },
     home: {
+      heroEyebrow: 'Anand & Vallabh Vidyanagar · 100% Owner-Direct',
       heroTitlePrefix: 'Find Your Perfect Property.',
       heroTitleAccent: 'Directly From Owners.',
       heroSubtitle:
@@ -348,7 +351,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
         'Filter clearly between Buy, Rent, Hostels, PGs, or Single Rooms across Vallabh Vidyanagar, Bakrol, Karamsad, and Anand.',
       how2Title: 'Login to Unlock Owner Details',
       how2Desc:
-        'Create a free verified account with email OTP to view complete owner specifications, contact info, and enquiry tools.',
+        'Create a free verified account with mobile OTP to view complete owner specifications, contact info, and enquiry tools.',
       how3Title: 'Visit & Finalize Directly',
       how3Desc:
         'Send enquiries, book visit slots directly with homeowners, and close your deal with ₹0 brokerage.',
@@ -471,17 +474,18 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     auth: {
       signInTitle: 'Sign In to Your Account',
       signInSubtitle:
-        'Enter your registered email and password, or use one-click demo login on the right to explore any portal.',
+        'Enter your registered 10-digit mobile number and password, or use one-click demo login on the right to explore any portal.',
       emailLabel: 'Email Address',
+      mobileLabel: '10-Digit Mobile Number',
       passwordLabel: 'Password',
-      signInButton: 'Sign In with Email & Password',
+      signInButton: 'Sign In with Mobile & Password',
       verifying: 'Verifying Credentials...',
       noAccountPrompt: "Don't have an account?",
       signUpLink: 'Sign up',
       alreadyAccountPrompt: 'Already have an account? Login →',
       createAccountTitle: 'Create Your Verified Account',
       createAccountSubtitle:
-        'Email OTP verification is mandatory to keep bots and fake broker accounts off the platform.',
+        'Mobile OTP verification is mandatory to keep bots and fake broker accounts off the platform.',
       createAccountButton: 'Create Verified Seeker Account',
       signUpSuccessTitle: 'You signed up successfully!',
       signUpSuccessSubtitle: 'Welcome, {name}! Click Management anytime to open your portal.',
@@ -536,6 +540,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'હોમ',
     },
     home: {
+      heroEyebrow: 'આણંદ અને વલ્લભ વિદ્યાનગર · ૧૦૦% માલિક સાથે સીધો સંપર્ક',
       heroTitlePrefix: 'તમારી પસંદની પ્રોપર્ટી શોધો.',
       heroTitleAccent: 'સીધા માલિક પાસેથી.',
       heroSubtitle:
@@ -608,7 +613,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
         'વલ્લભ વિદ્યાનગર, બાકરોલ, કરમસદ અને આણંદમાં ખરીદી, ભાડે, હોસ્ટેલ, PG કે સિંગલ રૂમ ફિલ્ટર કરો.',
       how2Title: 'માલિકની વિગતો જોવા લૉગિન કરો',
       how2Desc:
-        'ઈમેલ OTP સાથે ફ્રી એકાઉન્ટ બનાવો અને માલિકની વિગતો, સંપર્ક તથા પૂછપરછ સુવિધા મેળવો.',
+        'મોબાઇલ OTP સાથે ફ્રી એકાઉન્ટ બનાવો અને માલિકની વિગતો, સંપર્ક તથા પૂછપરછ સુવિધા મેળવો.',
       how3Title: 'સીધી મુલાકાત અને સોદો પૂર્ણ કરો',
       how3Desc:
         'માલિકને સીધી પૂછપરછ મોકલો, વિઝિટ સ્લોટ બુક કરો અને ₹0 બ્રોકરેજ સાથે સોદો પાકો કરો.',
@@ -728,17 +733,18 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     auth: {
       signInTitle: 'તમારા એકાઉન્ટમાં સાઇન ઇન કરો',
       signInSubtitle:
-        'તમારું રજિસ્ટર્ડ ઈમેલ અને પાસવર્ડ દાખલ કરો અથવા જમણી બાજુથી ડેમો લૉગિન વાપરો.',
+        'તમારો રજિસ્ટર્ડ ૧૦-અંકનો મોબાઇલ નંબર અને પાસવર્ડ દાખલ કરો અથવા જમણી બાજુથી ડેમો લૉગિન વાપરો.',
       emailLabel: 'ઈમેલ સરનામું',
+      mobileLabel: '૧૦-અંકનો મોબાઇલ નંબર',
       passwordLabel: 'પાસવર્ડ',
-      signInButton: 'ઈમેલ અને પાસવર્ડથી સાઇન ઇન કરો',
+      signInButton: 'મોબાઇલ નંબર અને પાસવર્ડથી સાઇન ઇન કરો',
       verifying: 'ચકાસણી ચાલુ છે...',
       noAccountPrompt: 'એકાઉન્ટ નથી?',
       signUpLink: 'સાઇન અપ કરો',
       alreadyAccountPrompt: 'પહેલેથી એકાઉન્ટ છે? લૉગિન કરો →',
       createAccountTitle: 'તમારું ચકાસાયેલ એકાઉન્ટ બનાવો',
       createAccountSubtitle:
-        'નકલી બ્રોકર એકાઉન્ટ્સ રોકવા માટે ઈમેલ OTP ચકાસણી ફરજિયાત છે.',
+        'નકલી બ્રોકર એકાઉન્ટ્સ રોકવા માટે મોબાઇલ OTP ચકાસણી ફરજિયાત છે.',
       createAccountButton: 'ચકાસાયેલ સીકર એકાઉન્ટ બનાવો',
       signUpSuccessTitle: 'તમારું સાઇન અપ સફળતાપૂર્વક પૂર્ણ થયું!',
       signUpSuccessSubtitle: 'સ્વાગત છે, {name}! તમારું પોર્ટલ ખોલવા ગમે ત્યારે મેનેજમેન્ટ પર ક્લિક કરો.',
@@ -793,6 +799,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       home: 'होम',
     },
     home: {
+      heroEyebrow: 'आणंद और वल्लभ विद्यानगर · 100% मालिक से सीधा संपर्क',
       heroTitlePrefix: 'अपनी परफेक्ट प्रॉपर्टी खोजें।',
       heroTitleAccent: 'सीधे मालिकों से।',
       heroSubtitle:
@@ -865,7 +872,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
         'वल्लभ विद्यानगर, बाकरोल, करमसद और आणंद में खरीदें, किराए पर लें, हॉस्टल, PG या सिंगल रूम फ़िल्टर करें।',
       how2Title: 'मालिक का विवरण देखने के लिए लॉगिन करें',
       how2Desc:
-        'ईमेल OTP से मुफ्त खाता बनाएं और मालिक का विवरण, संपर्क जानकारी व पूछताछ सुविधा पाएं।',
+        'मोबाइल OTP से मुफ्त खाता बनाएं और मालिक का विवरण, संपर्क जानकारी व पूछताछ सुविधा पाएं।',
       how3Title: 'विज़िट करें और सीधे डील पक्की करें',
       how3Desc:
         'सीधे घरमालिक को पूछताछ भेजें, विज़िट स्लॉट बुक करें और ₹0 ब्रोकरेज पर डील फाइनल करें।',
@@ -985,17 +992,18 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     auth: {
       signInTitle: 'अपने खाते में साइन इन करें',
       signInSubtitle:
-        'अपना पंजीकृत ईमेल और पासवर्ड दर्ज करें या दाईं ओर से वन-क्लिक डेमो लॉगिन उपयोग करें।',
+        'अपना पंजीकृत 10-अंकों का मोबाइल नंबर और पासवर्ड दर्ज करें या दाईं ओर से वन-क्लिक डेमो लॉगिन उपयोग करें।',
       emailLabel: 'ईमेल पता',
+      mobileLabel: '10-अंकों का मोबाइल नंबर',
       passwordLabel: 'पासवर्ड',
-      signInButton: 'ईमेल और पासवर्ड से साइन इन करें',
+      signInButton: 'मोबाइल नंबर और पासवर्ड से साइन इन करें',
       verifying: 'सत्यापन हो रहा है...',
       noAccountPrompt: 'खाता नहीं है?',
       signUpLink: 'साइन अप करें',
       alreadyAccountPrompt: 'पहले से खाता है? लॉगिन करें →',
       createAccountTitle: 'अपना सत्यापित खाता बनाएं',
       createAccountSubtitle:
-        'नकली ब्रोकर खातों को रोकने के लिए ईमेल OTP सत्यापन अनिवार्य है।',
+        'नकली ब्रोकर खातों को रोकने के लिए मोबाइल OTP सत्यापन अनिवार्य है।',
       createAccountButton: 'सत्यापित सीकर खाता बनाएं',
       signUpSuccessTitle: 'आपका साइन अप सफलतापूर्वक पूरा हुआ!',
       signUpSuccessSubtitle: 'स्वागत है, {name}! अपना पोर्टल खोलने के लिए कभी भी प्रबंधन पर क्लिक करें।',

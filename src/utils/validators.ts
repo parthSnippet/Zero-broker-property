@@ -73,6 +73,18 @@ export function sanitizeDigitsOnly(value: string, maxLength = 10): string {
   return String(value ?? '').replace(/\D/g, '').slice(0, maxLength);
 }
 
+export function normalizeIndianMobile10(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const digits = value.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return digits.slice(1);
+  }
+  return digits.slice(0, 10);
+}
+
 export function isSafeImageUrl(url: unknown): boolean {
   if (typeof url !== 'string') return false;
   const trimmed = url.trim();
@@ -117,6 +129,19 @@ export function validateEmail(email: unknown): string | null {
   if (!trimmed) {
     return 'Email address is required.';
   }
+  if (trimmed.length > 160 || !EMAIL_REGEX.test(trimmed)) {
+    return 'Please enter a valid email address (e.g., name@example.com).';
+  }
+  return null;
+}
+
+export function validateOptionalEmail(email: unknown): string | null {
+  if (email === undefined || email === null) return null;
+  if (typeof email !== 'string') {
+    return 'Email address must be a valid string.';
+  }
+  const trimmed = email.trim();
+  if (!trimmed) return null;
   if (trimmed.length > 160 || !EMAIL_REGEX.test(trimmed)) {
     return 'Please enter a valid email address (e.g., name@example.com).';
   }
@@ -243,19 +268,21 @@ export function getPasswordStrength(password: string): PasswordStrengthResult {
   };
 }
 
-export function validateEmailOtp(otp: unknown): string | null {
+export function validateMobileOtp(otp: unknown): string | null {
   if (typeof otp !== 'string') {
-    return 'Please enter the 6-digit email verification OTP.';
+    return 'Please enter the 6-digit mobile verification OTP.';
   }
   const trimmed = otp.trim();
   if (!trimmed) {
-    return 'Please enter the 6-digit email verification OTP.';
+    return 'Please enter the 6-digit mobile verification OTP.';
   }
   if (!/^\d{6}$/.test(trimmed)) {
     return 'OTP must be a 6-digit numeric code.';
   }
   return null;
 }
+
+export const validateEmailOtp = validateMobileOtp;
 
 export function validateDateNotPast(dateStr: unknown, label = 'Date'): string | null {
   if (typeof dateStr !== 'string' || !dateStr) {
@@ -303,8 +330,14 @@ export function validateLoginPayload(body: unknown): ValidationOutcome {
   const data = body as Record<string, unknown>;
   const fieldErrors: Record<string, string> = {};
 
-  const emailErr = validateEmail(data.email);
-  if (emailErr) fieldErrors.email = emailErr;
+  if (typeof data.phone !== 'string' || !data.phone.trim()) {
+    fieldErrors.phone = 'Mobile number is required.';
+  } else if (/[a-zA-Z]/.test(data.phone)) {
+    fieldErrors.phone = 'Mobile number must contain numbers only (no letters or special characters).';
+  } else {
+    const phoneErr = validateMobileNumber(normalizeIndianMobile10(data.phone));
+    if (phoneErr) fieldErrors.phone = phoneErr;
+  }
 
   const passErr = validatePassword(data.password);
   if (passErr) fieldErrors.password = passErr;
@@ -322,10 +355,10 @@ export function validateRegisterPayload(body: unknown): ValidationOutcome {
   const nameErr = validateRequired(data.name, 'Full Name', 2, 100);
   if (nameErr) fieldErrors.name = nameErr;
 
-  const emailErr = validateEmail(data.email);
+  const emailErr = validateOptionalEmail(data.email);
   if (emailErr) fieldErrors.email = emailErr;
 
-  const phoneErr = validateMobileNumber(data.phone);
+  const phoneErr = validateMobileNumber(normalizeIndianMobile10(data.phone));
   if (phoneErr) fieldErrors.phone = phoneErr;
 
   const passErr = validatePassword(data.password);

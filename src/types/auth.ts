@@ -24,13 +24,13 @@ export interface AuthSession {
 }
 
 export interface LoginCredentials {
-  email: string;
+  phone: string;
   password: string;
 }
 
 export interface RegisterPayload {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   password: string;
   role: Extract<UserRole, 'seeker' | 'owner'>;

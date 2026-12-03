@@ -15,13 +15,13 @@ interface AuthContextValue {
   login: (credentials: LoginCredentials) => Promise<AuthActionResult>;
   demoLogin: (role: UserRole) => Promise<AuthActionResult>;
   register: (payload: RegisterPayload) => Promise<AuthActionResult>;
-  sendEmailOtp: (email: string) => Promise<{
+  sendMobileOtp: (phone: string) => Promise<{
     success: boolean;
     message: string;
     fieldErrors?: Record<string, string>;
   }>;
-  verifyOtp: (
-    email: string,
+  verifyMobileOtp: (
+    phone: string,
     otp: string
   ) => Promise<{
     valid: boolean;
@@ -77,12 +77,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const sendEmailOtp = async (email: string) => {
-    return authService.sendEmailOtp(email);
+  const sendMobileOtp = async (phone: string) => {
+    return authService.sendMobileOtp(phone);
   };
 
-  const verifyOtp = async (email: string, otp: string) => {
-    return authService.verifyEmailOtp(email, otp);
+  const verifyMobileOtp = async (phone: string, otp: string) => {
+    return authService.verifyMobileOtp(phone, otp);
   };
 
   const logout = () => {
@@ -99,8 +99,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         demoLogin,
         register,
-        sendEmailOtp,
-        verifyOtp,
+        sendMobileOtp,
+        verifyMobileOtp,
         logout,
       }}
     >

@@ -7,6 +7,7 @@ export interface SelectOption {
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
+  requiredMark?: boolean;
   options?: SelectOption[];
   error?: string;
   helperText?: string;
@@ -17,6 +18,7 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 
 export const Select: React.FC<SelectProps> = ({
   label,
+  requiredMark = false,
   options,
   error,
   helperText,
@@ -39,6 +41,11 @@ export const Select: React.FC<SelectProps> = ({
           className="block text-xs font-medium text-[#6B7280] mb-1.5"
         >
           {label}
+          {requiredMark && (
+            <span className="text-red-600 font-bold ml-0.5" aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
       <div className="relative">

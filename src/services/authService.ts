@@ -9,17 +9,18 @@ import {
 import { UserRole } from '../types/marketplace';
 import { removeStorageItem } from '../utils/storage';
 import {
+  normalizeIndianMobile10,
   sanitizeDigitsOnly,
-  validateEmail,
-  validateEmailOtp,
   validateLoginPayload,
+  validateMobileNumber,
+  validateMobileOtp,
   validateRegisterPayload,
 } from '../utils/validators';
 import {
   apiRequest,
-  getEmailVerificationToken,
+  getMobileVerificationToken,
   setAccessToken,
-  setEmailVerificationToken,
+  setMobileVerificationToken,
 } from './apiClient';
 
 // Legacy insecure localStorage keys — actively purged so credentials/tokens are never stored in browser storage
@@ -54,7 +55,7 @@ interface OtpVerifyResponse {
   valid: boolean;
   message?: string;
   error?: string;
-  emailVerificationToken?: string;
+  mobileVerificationToken?: string;
   fieldErrors?: Record<string, string>;
 }
 
@@ -67,30 +68,31 @@ export const authService = {
     return STATIC_DEMO_OTP;
   },
 
-  async sendEmailOtp(email: string): Promise<{
+  async sendMobileOtp(phone: string): Promise<{
     success: boolean;
     message: string;
     fieldErrors?: Record<string, string>;
   }> {
-    const emailErr = validateEmail(email);
-    if (emailErr) {
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(phone), 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
       return {
         success: false,
-        message: emailErr,
-        fieldErrors: { email: emailErr },
+        message: phoneErr,
+        fieldErrors: { phone: phoneErr },
       };
     }
 
-    setEmailVerificationToken(null);
+    setMobileVerificationToken(null);
     const res = await apiRequest<OtpSendResponse>('/api/auth/send-otp', {
       method: 'POST',
-      body: { email: email.trim().toLowerCase() },
+      body: { phone: cleanedPhone },
     });
 
     if (!res.ok || !res.data?.success) {
       return {
         success: false,
-        message: res.error || 'Could not dispatch verification OTP.',
+        message: res.error || 'Could not dispatch mobile verification OTP.',
         fieldErrors: res.fieldErrors,
       };
     }
@@ -99,54 +101,59 @@ export const authService = {
       success: true,
       message:
         res.data.message ||
-        `Verification OTP sent to ${email.trim().toLowerCase()}. Use code ${STATIC_DEMO_OTP}.`,
+        `Verification OTP sent to +91 ${cleanedPhone}. Use demo code ${STATIC_DEMO_OTP}.`,
     };
   },
 
-  async verifyEmailOtp(
-    email: string,
+  async verifyMobileOtp(
+    phone: string,
     otp: string
   ): Promise<{
     valid: boolean;
     message: string;
     fieldErrors?: Record<string, string>;
   }> {
-    const emailErr = validateEmail(email);
-    if (emailErr) {
-      return { valid: false, message: emailErr, fieldErrors: { email: emailErr } };
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(phone), 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
+      return { valid: false, message: phoneErr, fieldErrors: { phone: phoneErr } };
     }
 
-    const otpErr = validateEmailOtp(otp);
+    const otpErr = validateMobileOtp(otp);
     if (otpErr) {
-      return { valid: false, message: otpErr, fieldErrors: { emailOtp: otpErr } };
+      return { valid: false, message: otpErr, fieldErrors: { mobileOtp: otpErr } };
     }
 
     const res = await apiRequest<OtpVerifyResponse>('/api/auth/verify-otp', {
       method: 'POST',
       body: {
-        email: email.trim().toLowerCase(),
+        phone: cleanedPhone,
         otp: otp.trim(),
       },
     });
 
-    if (!res.ok || !res.data?.valid || !res.data.emailVerificationToken) {
-      setEmailVerificationToken(null);
+    if (!res.ok || !res.data?.valid || !res.data.mobileVerificationToken) {
+      setMobileVerificationToken(null);
       return {
         valid: false,
-        message: res.error || `Invalid Email OTP. Enter ${STATIC_DEMO_OTP}.`,
+        message: res.error || `Invalid Mobile OTP. Enter ${STATIC_DEMO_OTP}.`,
         fieldErrors: res.fieldErrors,
       };
     }
 
-    setEmailVerificationToken(res.data.emailVerificationToken);
+    setMobileVerificationToken(res.data.mobileVerificationToken);
     return {
       valid: true,
-      message: res.data.message || `Email OTP ${STATIC_DEMO_OTP} verified successfully.`,
+      message: res.data.message || `Mobile OTP ${STATIC_DEMO_OTP} verified successfully.`,
     };
   },
 
   async loginWithCredentials(credentials: LoginCredentials): Promise<AuthActionResult> {
-    const validation = validateLoginPayload(credentials);
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(credentials.phone), 10);
+    const validation = validateLoginPayload({
+      phone: cleanedPhone,
+      password: credentials.password,
+    });
     if (!validation.valid) {
       return {
         success: false,
@@ -158,7 +165,7 @@ export const authService = {
     const res = await apiRequest<AuthServerResponse>('/api/auth/login', {
       method: 'POST',
       body: {
-        email: credentials.email.trim().toLowerCase(),
+        phone: cleanedPhone,
         password: credentials.password,
       },
     });
@@ -166,7 +173,7 @@ export const authService = {
     if (!res.ok || !res.data?.success || !res.data.user || !res.data.accessToken) {
       return {
         success: false,
-        error: res.error || 'Invalid email or password.',
+        error: res.error || 'Invalid mobile number or password.',
         fieldErrors: res.fieldErrors,
       };
     }
@@ -195,8 +202,8 @@ export const authService = {
   async registerUser(payload: RegisterPayload): Promise<AuthActionResult> {
     const normalizedPayload = {
       ...payload,
-      email: payload.email.trim().toLowerCase(),
-      phone: sanitizeDigitsOnly(payload.phone, 10),
+      email: (payload.email || '').trim().toLowerCase(),
+      phone: sanitizeDigitsOnly(normalizeIndianMobile10(payload.phone), 10),
       ageConfirmed: payload.ageConfirmed ?? true,
       consentAccepted: payload.consentAccepted ?? true,
     };
@@ -210,13 +217,13 @@ export const authService = {
       };
     }
 
-    const emailVerificationToken = getEmailVerificationToken();
-    if (!payload.otpVerified || !emailVerificationToken) {
+    const mobileVerificationToken = getMobileVerificationToken();
+    if (!payload.otpVerified || !mobileVerificationToken) {
       return {
         success: false,
-        error: 'Email verification with OTP is required before creating an account.',
+        error: 'Mobile verification with OTP is required before creating an account.',
         fieldErrors: {
-          emailOtp: 'Email verification with OTP is required before creating an account.',
+          mobileOtp: 'Mobile verification with OTP is required before creating an account.',
         },
       };
     }
@@ -225,7 +232,7 @@ export const authService = {
       method: 'POST',
       body: {
         ...normalizedPayload,
-        emailVerificationToken,
+        mobileVerificationToken,
       },
     });
 
@@ -238,7 +245,7 @@ export const authService = {
       };
     }
 
-    setEmailVerificationToken(null);
+    setMobileVerificationToken(null);
     setAccessToken(res.data.accessToken);
     return { success: true, user: res.data.user };
   },
@@ -256,7 +263,7 @@ export const authService = {
       await apiRequest('/api/auth/logout', { method: 'POST' });
     } finally {
       setAccessToken(null);
-      setEmailVerificationToken(null);
+      setMobileVerificationToken(null);
       purgeLegacyAuthStorage();
     }
   },
