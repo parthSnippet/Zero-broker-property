@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 62" width="300" height="62" fill="none" role="img" aria-label="ZERO BROKER — Buy | Sell | Rent">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 78" width="310" height="78" fill="none" role="img" aria-label="ZERO BROKER PROPERTY — Buy | Sell | Rent">
   <defs>
-    <linearGradient id="zbp-m-grad-zero" x1="34" y1="54" x2="65" y2="22" gradientUnits="userSpaceOnUse">
+    <linearGradient id="zbp-m-grad-zero" x1="40" y1="64" x2="76" y2="26" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F26522"/>
       <stop offset="52%" stop-color="#F88A1E"/>
       <stop offset="100%" stop-color="#FFB21A"/>
     </linearGradient>
-    <linearGradient id="zbp-m-grad-win" x1="37" y1="22" x2="37" y2="12" gradientUnits="userSpaceOnUse">
+    <linearGradient id="zbp-m-grad-win" x1="43" y1="26" x2="43" y2="14" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F26522"/>
       <stop offset="100%" stop-color="#FFB21A"/>
     </linearGradient>
   </defs>
 
-  <!-- Emblem scaled crisply inside mobile bounds -->
-  <g transform="translate(0, 1) scale(0.9)">
+  <!-- Emblem centered vertically -->
+  <g transform="translate(0, 5)">
     <path d="M2 25.5L15.5 25.5L13 22.3Z" fill="#F26522"/>
     <path d="M84 25.5L70.5 25.5L73 22.3Z" fill="#F26522"/>
     <path d="M2 25.5L43 3.5L84 25.5H73L43 9.5L13 25.5H2Z" fill="#2D3137"/>
@@ -27,11 +27,18 @@
   </g>
 
   <!-- Vertical orange divider bar -->
-  <rect x="82" y="7" width="2.8" height="48" rx="1.4" fill="#F26522"/>
+  <rect x="88" y="7" width="3" height="64" rx="1.5" fill="#F26522"/>
 
-  <!-- Simplified mobile lockup with clearly readable ZERO BROKER + BUY | SELL | RENT -->
-  <text x="94" y="31.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24.5" letter-spacing="0.5">
+  <!-- Primary brand wordmark -->
+  <text x="102" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="25.5" letter-spacing="0.5">
     <tspan fill="#2D3137" font-weight="500">ZERO </tspan><tspan fill="#F26522" font-weight="700">BROKER</tspan>
   </text>
-  <text x="95" y="52.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="2.1" fill="#4B5563">BUY | SELL | RENT</text>
+
+  <!-- Flanking opposite orange accent lines + crisp PROPERTY subtitle -->
+  <path d="M102 46.5L139 45V48L102 46.5Z" fill="#F26522"/>
+  <text x="204" y="51.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.5" fill="#374151">PROPERTY</text>
+  <path d="M306 46.5L269 45V48L306 46.5Z" fill="#F26522"/>
+
+  <!-- Tagline BUY | SELL | RENT -->
+  <text x="204" y="70" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" letter-spacing="1.8" fill="#4B5563">BUY  |  SELL  |  RENT</text>
 </svg>

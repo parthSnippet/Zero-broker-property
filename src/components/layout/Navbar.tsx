@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
-      <div className="zbp-container h-14 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6">
+      <div className="zbp-container h-[60px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-5 lg:gap-6">
         <Link
           to="/"
           aria-label="ZERO BROKER PROPERTY Home"

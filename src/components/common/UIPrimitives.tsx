@@ -18,14 +18,14 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
   if (variant === 'header') {
     return (
-      <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none max-w-full">
+      <span className="inline-flex items-center min-w-0 max-w-full select-none">
         <img
           src={BRAND_LOGO_MOBILE_PATH}
-          alt="ZERO BROKER — Buy | Sell | Rent"
-          width={300}
-          height={62}
+          alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
+          width={310}
+          height={78}
           decoding="async"
-          className="block sm:hidden h-7 min-[360px]:h-8 min-[400px]:h-9 w-auto max-w-[108px] min-[360px]:max-w-[130px] min-[400px]:max-w-[148px] object-contain shrink-0"
+          className="block sm:hidden h-9 min-[360px]:h-10 min-[400px]:h-11 w-auto max-w-full object-contain object-left"
         />
         <img
           src={BRAND_LOGO_DESKTOP_PATH}
