@@ -194,59 +194,63 @@ export const Home: React.FC = () => {
     <div>
       {/* 1. Hero Section & Dynamic Property Search */}
       <section className="border-b border-[#E5E7EB] bg-white">
-        <div className="zbp-container py-5 sm:py-9 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+        <div className="zbp-container py-4 sm:py-9 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <h1 className="font-display text-[1.65rem] min-[390px]:text-[1.95rem] sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem] font-extrabold text-[#111111] leading-[1.12] tracking-tight text-balance">
+              <h1 className="font-display text-[1.5rem] min-[380px]:text-[1.75rem] sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem] font-extrabold text-[#111111] leading-[1.12] tracking-tight text-balance">
                 {t.home.heroTitlePrefix}{' '}
                 <span className="text-[#F26522] block sm:inline">{t.home.heroTitleAccent}</span>
               </h1>
 
-              <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-base lg:text-[1.0625rem] text-[#6B7280] leading-relaxed max-w-xl">
+              <p className="mt-2 sm:mt-4 text-[13px] sm:text-base lg:text-[1.0625rem] text-[#6B7280] leading-snug sm:leading-relaxed max-w-xl">
                 {t.home.heroSubtitle}
               </p>
 
-              <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 min-[380px]:gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="mt-3.5 sm:mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Link
                   to="/browse"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2 sm:py-3 rounded-lg bg-[#F26522] text-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center leading-tight"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2.5 sm:px-5 rounded-lg bg-[#F26522] text-white text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                 >
                   <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                  <span>
+                  <span className="sm:hidden">
+                    {t.home.exploreShort} ({approvedProperties.length})
+                  </span>
+                  <span className="hidden sm:inline">
                     {t.home.exploreAll} ({approvedProperties.length})
                   </span>
                 </Link>
                 <Link
                   to={ownerAddTarget}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2 sm:py-3 rounded-lg border border-[#E5E7EB] bg-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold text-[#111111] hover:border-[#F26522] hover:text-[#F26522] active:scale-[0.98] transition-all duration-150 text-center leading-tight"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2.5 sm:px-5 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-semibold text-[#111111] hover:border-[#F26522] hover:text-[#F26522] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                  <span>{t.home.listFree}</span>
+                  <span className="sm:hidden">{t.home.listFreeShort}</span>
+                  <span className="hidden sm:inline">{t.home.listFree}</span>
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="group relative rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F7F5] aspect-[16/9] sm:aspect-[16/10] lg:aspect-[16/11] shadow-xs">
+              <div className="group relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F7F5] aspect-[16/8.5] sm:aspect-[16/10] lg:aspect-[16/11] shadow-xs">
                 <img
                   src={IMG_HERO}
                   alt="Residential homes and apartments in Anand available directly from owners"
                   className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/90 via-[#111111]/45 to-transparent p-3 sm:p-4 lg:p-5 flex items-end justify-between gap-2.5">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/90 via-[#111111]/45 to-transparent p-2.5 sm:p-4 lg:p-5 flex items-end justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-[11px] sm:text-xs font-semibold text-[#FFB21A]">
+                    <div className="text-[10.5px] sm:text-xs font-semibold text-[#FFB21A]">
                       {t.home.heroBadgeTitle}
                     </div>
-                    <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div className="text-[11.5px] sm:text-sm font-semibold text-white leading-snug truncate sm:whitespace-normal">
                       {approvedProperties.length} {t.home.heroBadgeSubtitle}
                     </div>
                   </div>
                   <Link
                     to="/how-verification-works"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 sm:py-1.5 rounded-lg bg-white/95 text-[#111111] text-[11px] sm:text-xs font-semibold hover:bg-white active:scale-[0.98] transition-all duration-150 shrink-0 whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-white/95 text-[#111111] text-[10.5px] sm:text-xs font-semibold hover:bg-white active:scale-[0.98] transition-all duration-150 shrink-0 whitespace-nowrap"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#F26522] shrink-0" />
+                    <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F26522] shrink-0" />
                     {t.home.verifiedTag}
                   </Link>
                 </div>
@@ -255,8 +259,8 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Dynamic Category-Driven Property Search Bar */}
-          <div className="mt-5 sm:mt-8 lg:mt-10 bg-[#F7F7F5] border border-[#E5E7EB] rounded-2xl p-3.5 sm:p-5 lg:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pb-3 sm:pb-4 border-b border-[#E5E7EB]">
+          <div className="mt-4 sm:mt-8 lg:mt-10 bg-[#F7F7F5] border border-[#E5E7EB] rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 pb-2.5 sm:pb-4 border-b border-[#E5E7EB]">
               <div
                 className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto"
                 role="tablist"
@@ -300,7 +304,7 @@ export const Home: React.FC = () => {
             <form
               key={searchCategory}
               onSubmit={handleSearchSubmit}
-              className="mt-3.5 sm:mt-4 grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 items-end animate-zbp-fade-up"
+              className="mt-3 sm:mt-4 grid grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-3 items-end animate-zbp-fade-up"
             >
               {/* Location */}
               <div className="col-span-1 lg:col-span-3">
@@ -317,7 +321,7 @@ export const Home: React.FC = () => {
                     onChange={(e) =>
                       setSelectedLocality(e.target.value as AnandLocality | 'All Anand')
                     }
-                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-9 sm:h-11 pl-2.5 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     <option value="All Anand">{t.home.allAnandLocalities}</option>
                     {ANAND_LOCALITIES.map((loc) => (
@@ -326,7 +330,7 @@ export const Home: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
@@ -345,7 +349,7 @@ export const Home: React.FC = () => {
                     onChange={(e) =>
                       setHeroType(e.target.value as PropertyType | 'All' | 'Hostel')
                     }
-                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-9 sm:h-11 pl-2.5 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     {searchCategory === 'rooms_pg' ? (
                       <>
@@ -363,7 +367,7 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
@@ -380,7 +384,7 @@ export const Home: React.FC = () => {
                     id="hero-budget"
                     value={heroBudget}
                     onChange={(e) => setHeroBudget(e.target.value)}
-                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-9 sm:h-11 pl-2.5 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     <option value="">{t.home.anyBudget}</option>
                     {searchCategory === 'buy' && (
@@ -405,7 +409,7 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
@@ -426,7 +430,7 @@ export const Home: React.FC = () => {
                     id="hero-secondary"
                     value={heroSecondaryFilter}
                     onChange={(e) => setHeroSecondaryFilter(e.target.value)}
-                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-9 sm:h-11 pl-2.5 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     {searchCategory === 'buy' && (
                       <>
@@ -450,7 +454,7 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
@@ -469,7 +473,7 @@ export const Home: React.FC = () => {
                     value={heroQuery}
                     onChange={(e) => setHeroQuery(e.target.value)}
                     placeholder={t.home.keywordPlaceholder}
-                    className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#111111] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522]"
+                    className="w-full h-9 sm:h-11 px-3 sm:px-3.5 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#111111] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522]"
                   />
                 </div>
                 <div className="shrink-0">
@@ -477,7 +481,7 @@ export const Home: React.FC = () => {
                     type="submit"
                     variant="primary"
                     size="large"
-                    className="h-10 sm:h-11 min-h-0 px-4 sm:px-5 text-xs sm:text-sm whitespace-nowrap"
+                    className="h-9 sm:h-11 min-h-0 px-4 sm:px-5 text-xs sm:text-sm whitespace-nowrap"
                   >
                     {t.home.searchButton}
                   </Button>
@@ -748,15 +752,16 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:flex sm:flex-row sm:items-center shrink-0 w-full lg:w-auto">
             <Link
               to="/no-broker-policy"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2.5 rounded-lg border border-white/20 text-[11px] min-[380px]:text-xs sm:text-sm font-semibold text-white hover:border-[#FFB21A] hover:text-[#FFB21A] active:scale-[0.98] transition-all duration-150 text-center leading-tight sm:whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-2.5 sm:px-5 rounded-lg border border-white/20 text-xs sm:text-sm font-semibold text-white hover:border-[#FFB21A] hover:text-[#FFB21A] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
             >
               {t.home.noBrokerPolicy}
             </Link>
             <Link
               to={ownerAddTarget}
-              className="group inline-flex items-center justify-center gap-1 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center leading-tight sm:whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-2.5 sm:px-5 rounded-lg bg-[#F26522] text-white text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
             >
-              <span>{t.home.listPropertyFree}</span>
+              <span className="sm:hidden">{t.home.listFreeShort}</span>
+              <span className="hidden sm:inline">{t.home.listPropertyFree}</span>
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
             </Link>
           </div>

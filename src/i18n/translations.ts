@@ -40,7 +40,9 @@ export interface TranslationDictionary {
     heroTitleAccent: string;
     heroSubtitle: string;
     exploreAll: string;
+    exploreShort: string;
     listFree: string;
+    listFreeShort: string;
     heroBadgeTitle: string;
     heroBadgeSubtitle: string;
     verifiedTag: string;
@@ -284,7 +286,9 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       heroSubtitle:
         'Buy, rent or find your next room without brokers. Explore properties and connect directly with owners across Anand with zero commission.',
       exploreAll: 'Explore All Listings',
+      exploreShort: 'Explore All',
       listFree: 'List Your Property Free',
+      listFreeShort: 'List Property Free',
       heroBadgeTitle: 'Zero Brokerage Promise',
       heroBadgeSubtitle: 'Verified Homes, Rooms & PGs in Anand',
       verifiedTag: 'L0–L4 Verified',
@@ -546,7 +550,9 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       heroSubtitle:
         'દલાલ વગર ઘર ખરીદો, ભાડે લો અથવા રૂમ શોધો. આણંદમાં ₹0 કમિશન સાથે પ્રોપર્ટી જુઓ અને સીધા માલિકનો સંપર્ક કરો.',
       exploreAll: 'બધી લિસ્ટિંગ્સ જુઓ',
+      exploreShort: 'બધી લિસ્ટિંગ',
       listFree: 'તમારી પ્રોપર્ટી ફ્રી લિસ્ટ કરો',
+      listFreeShort: 'ફ્રી લિસ્ટ કરો',
       heroBadgeTitle: 'ઝીરો બ્રોકરેજ વચન',
       heroBadgeSubtitle: 'આણંદમાં ચકાસાયેલ ઘરો, રૂમ અને PG',
       verifiedTag: 'L0–L4 ચકાસાયેલ',
@@ -805,7 +811,9 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       heroSubtitle:
         'बिना किसी ब्रोकर के घर खरीदें, किराए पर लें या कमरा खोजें। आणंद में शून्य कमीशन के साथ प्रॉपर्टी देखें और सीधे मालिक से जुड़ें।',
       exploreAll: 'सभी प्रॉपर्टी देखें',
+      exploreShort: 'सभी लिस्टिंग',
       listFree: 'अपनी प्रॉपर्टी मुफ्त लिस्ट करें',
+      listFreeShort: 'मुफ्त लिस्ट करें',
       heroBadgeTitle: 'ज़ीरो ब्रोकरेज वादा',
       heroBadgeSubtitle: 'आणंद में सत्यापित घर, कमरे और PG',
       verifiedTag: 'L0–L4 सत्यापित',
