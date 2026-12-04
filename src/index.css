@@ -71,6 +71,15 @@
   padding-inline: clamp(0.875rem, 4vw, 6rem);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes zbp-progress-slide {
   0% {
     transform: translateX(-100%);

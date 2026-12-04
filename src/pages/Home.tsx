@@ -194,59 +194,59 @@ export const Home: React.FC = () => {
     <div>
       {/* 1. Hero Section & Dynamic Property Search */}
       <section className="border-b border-[#E5E7EB] bg-white">
-        <div className="zbp-container py-6 sm:py-10 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+        <div className="zbp-container py-5 sm:py-9 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <h1 className="font-display text-[1.75rem] min-[380px]:text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold text-[#111111] leading-[1.14] tracking-tight text-balance">
+              <h1 className="font-display text-[1.65rem] min-[390px]:text-[1.95rem] sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem] font-extrabold text-[#111111] leading-[1.12] tracking-tight text-balance">
                 {t.home.heroTitlePrefix}{' '}
                 <span className="text-[#F26522] block sm:inline">{t.home.heroTitleAccent}</span>
               </h1>
 
-              <p className="mt-3 sm:mt-3.5 text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-2xl">
+              <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-base lg:text-[1.0625rem] text-[#6B7280] leading-relaxed max-w-xl">
                 {t.home.heroSubtitle}
               </p>
 
-              <div className="mt-5 sm:mt-6 grid grid-cols-1 min-[420px]:flex min-[420px]:flex-wrap items-center gap-2.5 sm:gap-3">
+              <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 min-[380px]:gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Link
                   to="/browse"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2 sm:py-3 rounded-lg bg-[#F26522] text-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center leading-tight"
                 >
-                  <Search className="w-4 h-4 shrink-0" />
+                  <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>
                     {t.home.exploreAll} ({approvedProperties.length})
                   </span>
                 </Link>
                 <Link
                   to={ownerAddTarget}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg border border-[#E5E7EB] bg-white text-sm font-semibold text-[#111111] hover:border-[#F26522] hover:text-[#F26522] active:scale-[0.98] transition-all duration-150 text-center"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2 sm:py-3 rounded-lg border border-[#E5E7EB] bg-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold text-[#111111] hover:border-[#F26522] hover:text-[#F26522] active:scale-[0.98] transition-all duration-150 text-center leading-tight"
                 >
-                  <Plus className="w-4 h-4 shrink-0" />
+                  <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>{t.home.listFree}</span>
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="group relative rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F7F5] aspect-[16/10] shadow-xs">
+              <div className="group relative rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F7F5] aspect-[16/9] sm:aspect-[16/10] lg:aspect-[16/11] shadow-xs">
                 <img
                   src={IMG_HERO}
                   alt="Residential homes and apartments in Anand available directly from owners"
                   className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/85 via-[#111111]/50 to-transparent p-3 min-[380px]:p-4 sm:p-5 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/90 via-[#111111]/45 to-transparent p-3 sm:p-4 lg:p-5 flex items-end justify-between gap-2.5">
                   <div className="min-w-0">
                     <div className="text-[11px] sm:text-xs font-semibold text-[#FFB21A]">
                       {t.home.heroBadgeTitle}
                     </div>
-                    <div className="text-xs sm:text-sm font-semibold text-white">
+                    <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
                       {approvedProperties.length} {t.home.heroBadgeSubtitle}
                     </div>
                   </div>
                   <Link
                     to="/how-verification-works"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 sm:py-1.5 rounded-lg bg-white/95 text-[#111111] text-[11px] sm:text-xs font-semibold hover:bg-white active:scale-[0.98] transition-all duration-150 shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 sm:py-1.5 rounded-lg bg-white/95 text-[#111111] text-[11px] sm:text-xs font-semibold hover:bg-white active:scale-[0.98] transition-all duration-150 shrink-0 whitespace-nowrap"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#F26522]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#F26522] shrink-0" />
                     {t.home.verifiedTag}
                   </Link>
                 </div>
@@ -255,9 +255,13 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Dynamic Category-Driven Property Search Bar */}
-          <div className="mt-6 sm:mt-8 bg-[#F7F7F5] border border-[#E5E7EB] rounded-2xl p-3.5 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-[#E5E7EB]">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Property search category">
+          <div className="mt-5 sm:mt-8 lg:mt-10 bg-[#F7F7F5] border border-[#E5E7EB] rounded-2xl p-3.5 sm:p-5 lg:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pb-3 sm:pb-4 border-b border-[#E5E7EB]">
+              <div
+                className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto"
+                role="tablist"
+                aria-label="Property search category"
+              >
                 {(
                   [
                     { id: 'buy', label: t.home.searchTabBuy },
@@ -273,7 +277,7 @@ export const Home: React.FC = () => {
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleCategorySwitch(tab.id)}
-                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                      className={`px-1.5 min-[380px]:px-2.5 sm:px-4 py-2 rounded-lg text-[11px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap text-center transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                         active
                           ? 'bg-[#111111] text-white shadow-xs'
                           : 'bg-white text-[#6B7280] border border-[#E5E7EB] hover:border-[#F26522] hover:text-[#111111]'
@@ -284,7 +288,7 @@ export const Home: React.FC = () => {
                   );
                 })}
               </div>
-              <span key={searchCategory} className="text-xs text-[#6B7280] animate-zbp-fade-up">
+              <span key={searchCategory} className="text-[11.5px] sm:text-xs text-[#6B7280] animate-zbp-fade-up">
                 {searchCategory === 'buy'
                   ? t.home.searchHintBuy
                   : searchCategory === 'rent'
@@ -296,13 +300,13 @@ export const Home: React.FC = () => {
             <form
               key={searchCategory}
               onSubmit={handleSearchSubmit}
-              className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end animate-zbp-fade-up"
+              className="mt-3.5 sm:mt-4 grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 items-end animate-zbp-fade-up"
             >
               {/* Location */}
-              <div className="lg:col-span-3">
+              <div className="col-span-1 lg:col-span-3">
                 <label
                   htmlFor="hero-location"
-                  className="block text-xs font-medium text-[#6B7280] mb-1.5"
+                  className="block text-[11px] sm:text-xs font-medium text-[#6B7280] mb-1 sm:mb-1.5 truncate"
                 >
                   {t.home.locationLabel}
                 </label>
@@ -313,7 +317,7 @@ export const Home: React.FC = () => {
                     onChange={(e) =>
                       setSelectedLocality(e.target.value as AnandLocality | 'All Anand')
                     }
-                    className="w-full h-11 pl-3.5 pr-9 rounded-lg border border-[#E5E7EB] bg-white text-sm font-medium text-[#111111] appearance-none focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     <option value="All Anand">{t.home.allAnandLocalities}</option>
                     {ANAND_LOCALITIES.map((loc) => (
@@ -322,15 +326,15 @@ export const Home: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#6B7280] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
               {/* Property Type (Dynamic per Category) */}
-              <div className="lg:col-span-2">
+              <div className="col-span-1 lg:col-span-2">
                 <label
                   htmlFor="hero-type"
-                  className="block text-xs font-medium text-[#6B7280] mb-1.5"
+                  className="block text-[11px] sm:text-xs font-medium text-[#6B7280] mb-1 sm:mb-1.5 truncate"
                 >
                   {searchCategory === 'rooms_pg' ? t.home.stayTypeLabel : t.home.propertyTypeLabel}
                 </label>
@@ -341,7 +345,7 @@ export const Home: React.FC = () => {
                     onChange={(e) =>
                       setHeroType(e.target.value as PropertyType | 'All' | 'Hostel')
                     }
-                    className="w-full h-11 pl-3.5 pr-9 rounded-lg border border-[#E5E7EB] bg-white text-sm font-medium text-[#111111] appearance-none focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     {searchCategory === 'rooms_pg' ? (
                       <>
@@ -359,15 +363,15 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#6B7280] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
               {/* Budget (Dynamic per Category) */}
-              <div className="lg:col-span-2">
+              <div className="col-span-1 lg:col-span-2">
                 <label
                   htmlFor="hero-budget"
-                  className="block text-xs font-medium text-[#6B7280] mb-1.5"
+                  className="block text-[11px] sm:text-xs font-medium text-[#6B7280] mb-1 sm:mb-1.5 truncate"
                 >
                   {searchCategory === 'buy' ? t.home.purchaseBudgetLabel : t.home.monthlyBudgetLabel}
                 </label>
@@ -376,7 +380,7 @@ export const Home: React.FC = () => {
                     id="hero-budget"
                     value={heroBudget}
                     onChange={(e) => setHeroBudget(e.target.value)}
-                    className="w-full h-11 pl-3.5 pr-9 rounded-lg border border-[#E5E7EB] bg-white text-sm font-medium text-[#111111] appearance-none focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     <option value="">{t.home.anyBudget}</option>
                     {searchCategory === 'buy' && (
@@ -401,15 +405,15 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#6B7280] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
               {/* Property-Specific Filter (BHK / Furnishing / Tenant Preference) */}
-              <div className="lg:col-span-2">
+              <div className="col-span-1 lg:col-span-2">
                 <label
                   htmlFor="hero-secondary"
-                  className="block text-xs font-medium text-[#6B7280] mb-1.5"
+                  className="block text-[11px] sm:text-xs font-medium text-[#6B7280] mb-1 sm:mb-1.5 truncate"
                 >
                   {searchCategory === 'buy'
                     ? t.home.configurationLabel
@@ -422,7 +426,7 @@ export const Home: React.FC = () => {
                     id="hero-secondary"
                     value={heroSecondaryFilter}
                     onChange={(e) => setHeroSecondaryFilter(e.target.value)}
-                    className="w-full h-11 pl-3.5 pr-9 rounded-lg border border-[#E5E7EB] bg-white text-sm font-medium text-[#111111] appearance-none focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
+                    className="w-full h-10 sm:h-11 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] appearance-none truncate focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522] cursor-pointer"
                   >
                     {searchCategory === 'buy' && (
                       <>
@@ -446,16 +450,16 @@ export const Home: React.FC = () => {
                       </>
                     )}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#6B7280] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6B7280] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
 
-              {/* Keyword + Submit */}
-              <div className="sm:col-span-2 lg:col-span-3 flex flex-col min-[380px]:flex-row gap-2">
+              {/* Keyword + Submit (Always Horizontal) */}
+              <div className="col-span-2 lg:col-span-3 flex flex-row items-end gap-2">
                 <div className="flex-1 min-w-0">
                   <label
                     htmlFor="hero-keyword"
-                    className="block text-xs font-medium text-[#6B7280] mb-1.5"
+                    className="block text-[11px] sm:text-xs font-medium text-[#6B7280] mb-1 sm:mb-1.5"
                   >
                     {t.home.keywordLabel}
                   </label>
@@ -465,15 +469,15 @@ export const Home: React.FC = () => {
                     value={heroQuery}
                     onChange={(e) => setHeroQuery(e.target.value)}
                     placeholder={t.home.keywordPlaceholder}
-                    className="w-full h-11 px-3.5 rounded-lg border border-[#E5E7EB] bg-white text-sm text-[#111111] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522]"
+                    className="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#111111] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#F26522]/30 focus:border-[#F26522]"
                   />
                 </div>
-                <div className="min-[380px]:pt-[22px] shrink-0">
+                <div className="shrink-0">
                   <Button
                     type="submit"
                     variant="primary"
                     size="large"
-                    className="w-full min-[380px]:w-auto h-11 px-4"
+                    className="h-10 sm:h-11 min-h-0 px-4 sm:px-5 text-xs sm:text-sm whitespace-nowrap"
                   >
                     {t.home.searchButton}
                   </Button>
@@ -485,19 +489,19 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. Browse by Segregated Property Categories */}
-      <section className="zbp-container pt-8 sm:pt-10 lg:pt-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4 mb-5">
+      <section className="zbp-container pt-7 sm:pt-10 lg:pt-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
           <div>
             <p className="text-xs font-semibold text-[#F26522] mb-1">
               {t.home.categoryEyebrow}
             </p>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+            <h2 className="font-display text-lg sm:text-2xl font-bold text-[#111111]">
               {t.home.categoryTitle}
               {selectedLocality !== 'All Anand' ? ` · ${selectedLocality}` : ''}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2">
             {selectedLocality !== 'All Anand' && (
               <Button variant="link" onClick={() => setSelectedLocality('All Anand')}>
                 {t.home.showAllLocalities}
@@ -505,17 +509,17 @@ export const Home: React.FC = () => {
             )}
             <Link
               to={activeCategoryMeta.viewAllTo}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] hover:border-[#F26522] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg border border-[#E5E7EB] bg-white text-xs sm:text-sm font-medium text-[#111111] hover:border-[#F26522] transition-colors whitespace-nowrap"
             >
               <span>{activeCategoryMeta.viewAllLabel}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </Link>
           </div>
         </div>
 
-        {/* Category Tabs */}
+        {/* Category Tabs (Horizontal single-row swipe on mobile, clean row on desktop) */}
         <div
-          className="flex flex-wrap items-center gap-1.5 sm:gap-2 pb-4 sm:pb-5 border-b border-[#E5E7EB]"
+          className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-3.5 sm:pb-4 md:pb-5 border-b border-[#E5E7EB] -mx-3.5 px-3.5 sm:mx-0 sm:px-0 md:flex-wrap"
           role="tablist"
           aria-label="Browse property categories"
         >
@@ -528,7 +532,7 @@ export const Home: React.FC = () => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategoryTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   isSelected
                     ? 'bg-[#F26522] text-white border-[#F26522] shadow-xs'
                     : 'bg-white text-[#111111] border-[#E5E7EB] hover:border-[#F26522]'
@@ -549,7 +553,7 @@ export const Home: React.FC = () => {
           })}
         </div>
 
-        <div key={activeCategoryTab} className="mt-6">
+        <div key={activeCategoryTab} className="mt-5 sm:mt-6">
           {activeCategoryListings.length === 0 ? (
             <EmptyState
               title={`No ${activeCategoryMeta.label.toLowerCase()} in ${selectedLocality}`}
@@ -566,7 +570,7 @@ export const Home: React.FC = () => {
               }}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
               {activeCategoryListings.map((prop, idx) => (
                 <PropertyCard
                   key={prop.id}
@@ -583,27 +587,27 @@ export const Home: React.FC = () => {
       <section
         ref={featuredReveal.ref}
         data-visible={featuredReveal.isVisible ? 'true' : 'false'}
-        className="zbp-container pt-10 sm:pt-12 zbp-reveal-section"
+        className="zbp-container pt-9 sm:pt-12 zbp-reveal-section"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4 mb-5">
-          <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+        <div className="flex items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg sm:text-2xl font-bold text-[#111111]">
               {t.home.featuredTitle}
             </h2>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <p className="mt-1 text-xs sm:text-sm text-[#6B7280]">
               {t.home.featuredSubtitle}
             </p>
           </div>
           <Link
             to="/browse"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F26522] hover:underline"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold text-[#F26522] hover:underline"
           >
             {t.home.viewAllCount} ({approvedProperties.length})
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
           {featuredProperties.map((prop) => (
             <PropertyCard key={prop.id} property={prop} />
           ))}
@@ -614,19 +618,19 @@ export const Home: React.FC = () => {
       <section
         ref={whyReveal.ref}
         data-visible={whyReveal.isVisible ? 'true' : 'false'}
-        className="zbp-container pt-10 sm:pt-12 zbp-reveal-section"
+        className="zbp-container pt-9 sm:pt-12 zbp-reveal-section"
       >
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-8">
-          <div className="max-w-2xl mb-5 sm:mb-6">
+        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-6 lg:p-8">
+          <div className="max-w-2xl mb-4 sm:mb-6">
             <p className="text-xs font-semibold text-[#F26522] mb-1">
               {t.home.whyEyebrow}
             </p>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+            <h2 className="font-display text-lg sm:text-2xl font-bold text-[#111111]">
               {t.home.whyTitle}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {[
               {
                 icon: ShieldCheck,
@@ -651,13 +655,17 @@ export const Home: React.FC = () => {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group p-4 rounded-xl bg-[#F7F7F5] border border-[#E5E7EB] hover:border-[#F26522]/50 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
+                className="group flex items-start gap-3 sm:block p-3.5 sm:p-4 lg:p-5 rounded-xl bg-[#F7F7F5] border border-[#E5E7EB] hover:border-[#F26522]/50 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
               >
-                <item.icon className="w-5 h-5 text-[#F26522] mb-2.5 transition-transform duration-200 group-hover:scale-110" />
-                <h3 className="font-display text-base font-semibold text-[#111111]">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-[#6B7280] leading-relaxed">{item.desc}</p>
+                <div className="w-9 h-9 rounded-lg bg-[#FFF3EC] border border-[#FBD5BF] flex items-center justify-center shrink-0 sm:mb-3 transition-transform duration-200 group-hover:scale-105">
+                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F26522]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-sm sm:text-base font-semibold text-[#111111]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 sm:mt-1.5 text-xs text-[#6B7280] leading-relaxed">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -668,16 +676,16 @@ export const Home: React.FC = () => {
       <section
         ref={howReveal.ref}
         data-visible={howReveal.isVisible ? 'true' : 'false'}
-        className="zbp-container pt-10 sm:pt-12 zbp-reveal-section"
+        className="zbp-container pt-9 sm:pt-12 zbp-reveal-section"
       >
-        <div className="mb-5 sm:mb-6">
+        <div className="mb-4 sm:mb-6">
           <p className="text-xs font-semibold text-[#F26522] mb-1">{t.home.howEyebrow}</p>
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          <h2 className="font-display text-lg sm:text-2xl font-bold text-[#111111]">
             {t.home.howTitle}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
           {[
             {
               step: '01',
@@ -700,17 +708,17 @@ export const Home: React.FC = () => {
           ].map((item) => (
             <div
               key={item.step}
-              className="group bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-6 flex flex-col justify-between hover:border-[#F26522]/50 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
+              className="group bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 lg:p-6 flex flex-col justify-between hover:border-[#F26522]/50 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-2.5 sm:mb-3">
                   <span className="font-mono text-xs font-bold text-[#F26522]">
                     {t.home.stepPrefix} {item.step}
                   </span>
-                  <item.icon className="w-5 h-5 text-[#111111] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#F26522]" />
+                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#111111] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#F26522]" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#111111]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#111111]">{item.title}</h3>
+                <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -721,35 +729,35 @@ export const Home: React.FC = () => {
       <section
         ref={ctaReveal.ref}
         data-visible={ctaReveal.isVisible ? 'true' : 'false'}
-        className="zbp-container pt-10 sm:pt-12 zbp-reveal-section"
+        className="zbp-container pt-9 sm:pt-12 zbp-reveal-section"
       >
-        <div className="bg-[#111111] text-white rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+        <div className="bg-[#111111] text-white rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#FFB21A] mb-2">
               <Building2 className="w-4 h-4 shrink-0" />
               <span>{t.home.ctaAudience}</span>
             </div>
-            <h2 className="font-display text-xl sm:text-3xl font-bold">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug">
               {t.home.ctaTitle}
             </h2>
-            <p className="mt-2 text-sm text-[#D1D5DB] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#D1D5DB] leading-relaxed">
               {t.home.ctaDesc}
             </p>
           </div>
 
-          <div className="flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:flex sm:flex-row sm:items-center shrink-0 w-full lg:w-auto">
             <Link
               to="/no-broker-policy"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-white/20 text-sm font-semibold text-white hover:border-[#FFB21A] hover:text-[#FFB21A] active:scale-[0.98] transition-all duration-150 text-center"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2.5 rounded-lg border border-white/20 text-[11px] min-[380px]:text-xs sm:text-sm font-semibold text-white hover:border-[#FFB21A] hover:text-[#FFB21A] active:scale-[0.98] transition-all duration-150 text-center leading-tight sm:whitespace-nowrap"
             >
               {t.home.noBrokerPolicy}
             </Link>
             <Link
               to={ownerAddTarget}
-              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center"
+              className="group inline-flex items-center justify-center gap-1 sm:gap-2 min-h-[42px] sm:min-h-[46px] px-2 min-[380px]:px-3 sm:px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-[11px] min-[380px]:text-xs sm:text-sm font-semibold hover:bg-[#D95316] active:scale-[0.98] transition-all duration-150 text-center leading-tight sm:whitespace-nowrap"
             >
               <span>{t.home.listPropertyFree}</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0" />
             </Link>
           </div>
         </div>
