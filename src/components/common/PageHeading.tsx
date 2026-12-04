@@ -20,15 +20,15 @@ export const PageHeading: React.FC<PageHeadingProps> = ({
   className = '',
 }) => {
   const titleSize =
-    size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-2xl';
+    size === 'lg' ? 'text-xl sm:text-3xl' : 'text-xl sm:text-2xl';
 
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-end justify-between gap-4 ${
-        bordered ? 'pb-6 border-b border-[#E5E7EB]' : ''
+      className={`flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 ${
+        bordered ? 'pb-5 sm:pb-6 border-b border-[#E5E7EB]' : ''
       } ${className}`}
     >
-      <div>
+      <div className="min-w-0">
         {eyebrow && (
           <p className="text-xs font-semibold text-[#F26522] mb-1">{eyebrow}</p>
         )}
@@ -36,7 +36,7 @@ export const PageHeading: React.FC<PageHeadingProps> = ({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-1 text-sm text-[#6B7280]">{subtitle}</p>
+          <p className="mt-1 text-xs sm:text-sm text-[#6B7280]">{subtitle}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

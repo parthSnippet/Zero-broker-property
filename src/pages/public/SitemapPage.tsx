@@ -19,7 +19,7 @@ export const SitemapPage: React.FC = () => {
   const propertyEntries = entries.filter((e) => e.section === 'Properties & PGs');
 
   return (
-    <div className="zbp-container py-8 sm:py-10 space-y-8">
+    <div className="zbp-container py-5 sm:py-10 space-y-6 sm:space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Sitemap' }]} />
       <PageHeading
         eyebrow="Dynamic Discovery Index"
@@ -59,7 +59,7 @@ export const SitemapPage: React.FC = () => {
           </h2>
           <ul className="space-y-2.5 text-sm">
             {marketplaceEntries.map((item) => (
-              <li key={item.path} className="flex items-center justify-between gap-3">
+              <li key={item.path} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                 <Link
                   to={item.path}
                   className="font-medium text-[#111111] hover:text-[#F26522] transition-colors"
@@ -78,7 +78,7 @@ export const SitemapPage: React.FC = () => {
           </h2>
           <ul className="space-y-2.5 text-sm">
             {infoEntries.map((item) => (
-              <li key={item.path} className="flex items-center justify-between gap-3">
+              <li key={item.path} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                 <Link
                   to={item.path}
                   className="font-medium text-[#111111] hover:text-[#F26522] transition-colors"

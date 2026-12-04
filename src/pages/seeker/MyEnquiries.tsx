@@ -84,11 +84,11 @@ export const MyEnquiries: React.FC = () => {
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <div className="min-w-0">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               My Enquiries &amp; Direct Chats ({seekerEnquiries.length})
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Communicate directly with property owners with privacy-masked phone protection.
             </p>
           </div>
@@ -111,7 +111,7 @@ export const MyEnquiries: React.FC = () => {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             <div className="lg:col-span-5 space-y-3">
               {seekerEnquiries.map((enq) => {
                 const isSelected = activeChat?.id === enq.id;
@@ -124,7 +124,7 @@ export const MyEnquiries: React.FC = () => {
                     }`}
                   >
                     <div onClick={() => setSelectedChatId(enq.id)}>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
                         <span className="font-mono font-semibold text-[#F26522]">{enq.id}</span>
                         <Badge variant="orange" size="sm">
                           {enq.status}
@@ -147,11 +147,11 @@ export const MyEnquiries: React.FC = () => {
               })}
             </div>
 
-            <div className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-xl overflow-hidden flex flex-col min-h-[460px]">
+            <div className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-xl overflow-hidden flex flex-col min-h-[420px] sm:min-h-[460px]">
               {activeChat ? (
                 <>
-                  <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between">
-                    <div>
+                  <div className="p-3.5 sm:p-4 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
                       <div className="font-display text-sm font-bold text-[#111111]">
                         {activeChat.ownerName} · {activeChat.propertyId}
                       </div>
@@ -161,11 +161,11 @@ export const MyEnquiries: React.FC = () => {
                       Privacy Masked Chat
                     </Badge>
                   </div>
-                  <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[320px] bg-[#F7F7F5]">
+                  <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto max-h-[320px] bg-[#F7F7F5]">
                     {activeChat.messages.map((m) => (
                       <div
                         key={m.id}
-                        className={`max-w-[82%] p-3 rounded-xl text-sm ${
+                        className={`max-w-[90%] sm:max-w-[82%] p-3 rounded-xl text-sm break-words ${
                           m.senderRole === 'seeker'
                             ? 'ml-auto bg-[#F26522] text-white'
                             : 'bg-white border border-[#E5E7EB] text-[#111111]'
@@ -183,7 +183,7 @@ export const MyEnquiries: React.FC = () => {
                     noValidate
                     className="p-3 border-t border-[#E5E7EB] space-y-1.5"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2">
                       <input
                         value={chatInput}
                         onChange={(e) => {
@@ -191,11 +191,11 @@ export const MyEnquiries: React.FC = () => {
                           if (chatError) setChatError('');
                         }}
                         placeholder="Reply to owner..."
-                        className={`flex-1 h-10 px-3 rounded-lg border text-sm ${
+                        className={`flex-1 min-w-0 h-10 px-3 rounded-lg border text-sm ${
                           chatError ? 'border-red-500' : 'border-[#E5E7EB]'
                         }`}
                       />
-                      <Button type="submit" variant="primary" icon={<Send className="w-3.5 h-3.5" />}>
+                      <Button type="submit" variant="primary" icon={<Send className="w-3.5 h-3.5" />} className="w-full min-[380px]:w-auto">
                         Send
                       </Button>
                     </div>

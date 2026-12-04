@@ -81,7 +81,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             onOpenMobileMenu={() => setSidebarOpen(true)}
             headerAction={headerAction}
           />
-          <main className="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto">{children}</main>
+          <main className="flex-1 p-3.5 sm:p-8 max-w-6xl w-full mx-auto">{children}</main>
         </div>
       </div>
     </div>

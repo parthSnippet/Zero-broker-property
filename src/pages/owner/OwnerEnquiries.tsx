@@ -81,10 +81,10 @@ export const OwnerEnquiries: React.FC = () => {
       <div className="space-y-8">
         <div className="space-y-4">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               Owner Lead Inbox ({ownerLeads.length})
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Respond directly to verified seekers and coordinate zero-brokerage property visits.
             </p>
           </div>
@@ -100,7 +100,7 @@ export const OwnerEnquiries: React.FC = () => {
               {ownerLeads.map((enq) => (
                 <Card key={enq.id} padding="sm" className="space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-xs font-mono font-semibold text-[#F26522]">
                         {enq.id} · {enq.propertyId} · {enq.createdAt}
                       </div>
@@ -116,9 +116,9 @@ export const OwnerEnquiries: React.FC = () => {
                     </Badge>
                   </div>
 
-                  <div className="p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] space-y-2">
+                  <div className="p-3 sm:p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] space-y-2">
                     {enq.messages.map((m) => (
-                      <div key={m.id} className="text-sm">
+                      <div key={m.id} className="text-sm break-words">
                         <span className="font-semibold text-[#F26522]">{m.senderName}: </span>
                         <span className="text-[#111111]">{m.text}</span>
                       </div>
@@ -133,7 +133,7 @@ export const OwnerEnquiries: React.FC = () => {
                     noValidate
                     className="space-y-1.5"
                   >
-                    <div className="flex gap-2">
+                    <div className="flex flex-col min-[380px]:flex-row gap-2">
                       <input
                         value={replyDrafts[enq.id] || ''}
                         onChange={(e) => {
@@ -147,7 +147,7 @@ export const OwnerEnquiries: React.FC = () => {
                           }
                         }}
                         placeholder="Reply directly to seeker..."
-                        className={`flex-1 h-10 px-3 rounded-lg border text-sm ${
+                        className={`flex-1 min-w-0 h-10 px-3 rounded-lg border text-sm ${
                           replyErrors[enq.id] ? 'border-red-500' : 'border-[#E5E7EB]'
                         }`}
                       />
@@ -155,6 +155,7 @@ export const OwnerEnquiries: React.FC = () => {
                         type="submit"
                         variant="primary"
                         icon={<Send className="w-3.5 h-3.5" />}
+                        className="w-full min-[380px]:w-auto"
                       >
                         Reply
                       </Button>
@@ -170,7 +171,7 @@ export const OwnerEnquiries: React.FC = () => {
         </div>
 
         <div className="space-y-4 pt-6 border-t border-[#E5E7EB]">
-          <h2 className="font-display text-xl font-bold text-[#111111]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#111111]">
             Scheduled Property Visit Slots ({ownerVisits.length})
           </h2>
           <div className="space-y-3">

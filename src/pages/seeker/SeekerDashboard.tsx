@@ -156,7 +156,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
             subtitle={`Welcome back, ${user?.name || 'Aarav Joshi'} — track your direct owner enquiries, scheduled visits, and roommate matches across Anand.`}
           />
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               { label: 'Active Enquiries', value: stats.activeEnquiries, to: '/seeker/enquiries' },
               { label: 'Saved Listings', value: stats.savedCount, to: '/seeker/saved' },
@@ -167,19 +167,19 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                 key={stat.label}
                 type="button"
                 onClick={() => (stat.to ? navigate(stat.to) : handleSelectTab(stat.tab!))}
-                className="text-left bg-white border border-[#E5E7EB] rounded-xl p-5 hover:border-[#F26522] transition-colors"
+                className="text-left bg-white border border-[#E5E7EB] rounded-xl p-3.5 sm:p-5 hover:border-[#F26522] transition-colors min-w-0"
               >
                 <div className="text-xs text-[#6B7280]">{stat.label}</div>
-                <div className="mt-2 font-display text-3xl font-bold text-[#F26522] tabular-nums">
+                <div className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-3xl font-bold text-[#F26522] tabular-nums">
                   {stat.value}
                 </div>
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <Card padding="md">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 className="font-display text-base font-bold text-[#111111]">Recent Enquiries</h2>
                 <Link
                   to="/seeker/enquiries"
@@ -192,13 +192,13 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                 {seekerEnquiries.slice(0, 3).map((enq) => (
                   <div
                     key={enq.id}
-                    className="p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex items-center justify-between gap-3"
+                    className="p-3 sm:p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-[#111111] truncate">
                         {enq.propertyTitle}
                       </div>
-                      <div className="text-xs text-[#6B7280] mt-0.5">
+                      <div className="text-xs text-[#6B7280] mt-0.5 truncate">
                         {enq.id} · Owner: {enq.ownerName}
                       </div>
                     </div>
@@ -211,7 +211,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
             </Card>
 
             <Card padding="md">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 className="font-display text-base font-bold text-[#111111]">Upcoming Visits</h2>
                 <button
                   type="button"
@@ -225,13 +225,13 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                 {visits.slice(0, 3).map((v) => (
                   <div
                     key={v.id}
-                    className="p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex items-center justify-between gap-3"
+                    className="p-3 sm:p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-[#111111] truncate">
                         {v.propertyTitle}
                       </div>
-                      <div className="text-xs text-[#6B7280] mt-0.5 tabular-nums">
+                      <div className="text-xs text-[#6B7280] mt-0.5 tabular-nums truncate">
                         {v.date} · {v.slot}
                       </div>
                     </div>
@@ -275,20 +275,20 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
           <div className="md:col-span-8 flex flex-col">
             {activeChat ? (
               <>
-                <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between">
-                  <div>
+                <div className="p-3.5 sm:p-4 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <div className="font-display text-sm font-bold text-[#111111]">
                       {activeChat.ownerName} · {activeChat.propertyId}
                     </div>
                     <div className="text-xs text-[#6B7280]">{activeChat.propertyTitle}</div>
                   </div>
-                  <span className="text-xs text-[#F26522] font-semibold">Privacy Masked Chat</span>
+                  <span className="text-xs text-[#F26522] font-semibold shrink-0">Privacy Masked Chat</span>
                 </div>
-                <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[360px] bg-[#F7F7F5]">
+                <div className="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto max-h-[340px] sm:max-h-[360px] bg-[#F7F7F5]">
                   {activeChat.messages.map((m) => (
                     <div
                       key={m.id}
-                      className={`max-w-[80%] p-3 rounded-xl text-sm ${
+                      className={`max-w-[90%] sm:max-w-[80%] p-3 rounded-xl text-sm break-words ${
                         m.senderRole === 'seeker'
                           ? 'ml-auto bg-[#F26522] text-white'
                           : 'bg-white border border-[#E5E7EB] text-[#111111]'
@@ -306,7 +306,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                   noValidate
                   className="p-3 border-t border-[#E5E7EB] space-y-1.5"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2">
                     <input
                       value={chatInput}
                       onChange={(e) => {
@@ -314,11 +314,11 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                         if (chatError) setChatError('');
                       }}
                       placeholder="Type a message to the owner..."
-                      className={`flex-1 h-10 px-3 rounded-lg border text-sm ${
+                      className={`flex-1 min-w-0 h-10 px-3 rounded-lg border text-sm ${
                         chatError ? 'border-red-500' : 'border-[#E5E7EB]'
                       }`}
                     />
-                    <Button type="submit" variant="primary" size="medium" icon={<Send className="w-3.5 h-3.5" />}>
+                    <Button type="submit" variant="primary" size="medium" icon={<Send className="w-3.5 h-3.5" />} className="w-full min-[380px]:w-auto">
                       Send
                     </Button>
                   </div>
@@ -337,7 +337,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'saved' && (
         <div className="space-y-5">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Saved Listings ({savedProperties.length})
           </h1>
           {savedProperties.length === 0 ? (
@@ -362,17 +362,17 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'searches' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Saved Searches</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Saved Searches</h1>
           <div className="space-y-3">
             {savedSearches.map((s) => (
-              <Card key={s.id} padding="sm" className="flex items-center justify-between gap-4">
-                <div>
+              <Card key={s.id} padding="sm" className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <div className="font-display text-base font-semibold text-[#111111]">
                     {s.label}
                   </div>
                   <div className="text-xs text-[#6B7280] mt-0.5">Saved on {s.createdAt}</div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Button
                     variant="primary"
                     size="small"
@@ -413,7 +413,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'visits' && (
         <div className="space-y-6">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Upcoming Property Visits</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Upcoming Property Visits</h1>
 
           <form
             onSubmit={(e) => {
@@ -435,10 +435,10 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
               bookVisit({ propertyId: visitPropId, date: visitDate, slot: visitSlot });
             }}
             noValidate
-            className="bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-2"
+            className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 space-y-3"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-              <div className="sm:col-span-2">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 items-end">
+              <div className="lg:col-span-2">
                 <label className="block text-xs font-medium text-[#6B7280] mb-1">
                   Book New Visit Slot
                 </label>
@@ -459,7 +459,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#6B7280] mb-1">Date &amp; Slot</label>
-                <div className="flex gap-1.5">
+                <div className="flex flex-col min-[420px]:flex-row gap-2">
                   <input
                     type="date"
                     value={visitDate}
@@ -467,7 +467,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                       setVisitDate(e.target.value);
                       if (visitError) setVisitError('');
                     }}
-                    className={`w-1/2 h-10 px-2 rounded-lg border text-xs ${
+                    className={`w-full min-[420px]:w-1/2 h-10 px-2.5 rounded-lg border text-xs ${
                       visitError ? 'border-red-500' : 'border-[#E5E7EB]'
                     }`}
                   />
@@ -477,7 +477,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                       setVisitSlot(e.target.value);
                       if (visitError) setVisitError('');
                     }}
-                    className="w-1/2 h-10 px-2 rounded-lg border border-[#E5E7EB] text-xs bg-white"
+                    className="w-full min-[420px]:w-1/2 h-10 px-2.5 rounded-lg border border-[#E5E7EB] text-xs bg-white"
                   >
                     <option>11:00 AM – 11:30 AM</option>
                     <option>05:00 PM – 05:30 PM</option>
@@ -485,7 +485,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                   </select>
                 </div>
               </div>
-              <Button type="submit" variant="primary" size="medium">
+              <Button type="submit" variant="primary" size="medium" className="w-full lg:w-auto">
                 Book Visit
               </Button>
             </div>
@@ -572,9 +572,9 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
             });
           }}
           noValidate
-          className="bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-5 max-w-2xl"
+          className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-6 space-y-5 max-w-2xl"
         >
-          <h1 className="font-display text-2xl font-bold text-[#111111]">My Roommate Profile</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">My Roommate Profile</h1>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#6B7280] mb-1">
@@ -688,14 +688,14 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'rm-matches' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Roommate Matches in Anand
           </h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {roommates.map((rm) => (
               <Card key={rm.id} padding="sm" className="flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-base font-bold text-[#111111]">
                       {rm.name}, {rm.age}
                     </h2>
@@ -709,7 +709,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
                     {rm.preferredLocalities.join(', ')} · Budget ≤ {formatINR(rm.budgetMax, 'month')}
                   </div>
                 </div>
-                <div className="flex items-center justify-between pt-3 border-t border-[#E5E7EB]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E5E7EB]">
                   <span className="text-xs font-semibold text-[#F26522] tabular-nums">
                     {rm.matchScore}% Match
                   </span>
@@ -729,7 +729,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'reviews' && (
         <div className="space-y-6">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">My Property Reviews</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">My Property Reviews</h1>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -747,14 +747,14 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
               setRevComment('');
             }}
             noValidate
-            className="bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-4 max-w-2xl"
+            className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-6 space-y-4 max-w-2xl"
           >
             <h2 className="font-display text-base font-bold">Write a Resident Review</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <select
                 value={revPropId}
                 onChange={(e) => setRevPropId(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-[#E5E7EB] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-lg border border-[#E5E7EB] text-sm bg-white"
               >
                 {approvedProperties.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -797,11 +797,11 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
           <div className="space-y-3">
             {reviews.map((r) => (
               <Card key={r.id} padding="sm">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-sm font-bold text-[#111111]">
                     {r.propertyTitle}
                   </span>
-                  <span className="text-xs font-semibold text-[#F26522]">{r.rating} / 5</span>
+                  <span className="text-xs font-semibold text-[#F26522] shrink-0">{r.rating} / 5</span>
                 </div>
                 <p className="mt-1 text-sm text-[#6B7280]">{r.comment}</p>
                 <div className="mt-1 text-xs text-[#6B7280]/75">
@@ -815,8 +815,8 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'notifications' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h1 className="font-display text-2xl font-bold text-[#111111]">Notifications</h1>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Notifications</h1>
             <button
               type="button"
               onClick={() => markAllNotificationsRead('seeker')}
@@ -830,13 +830,13 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
               <div
                 key={n.id}
                 onClick={() => markNotificationRead(n.id)}
-                className={`cursor-pointer p-4 rounded-xl border transition-colors ${
+                className={`cursor-pointer p-3.5 sm:p-4 rounded-xl border transition-colors ${
                   n.read
                     ? 'bg-white border-[#E5E7EB]'
                     : 'bg-[#FFF3EC] border-[#FBD5BF]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
                   <span className="font-display text-sm font-bold text-[#111111]">{n.title}</span>
                   <span className="text-xs text-[#6B7280]">{n.time}</span>
                 </div>
@@ -849,7 +849,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'support' && (
         <div className="space-y-6">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Support Tickets</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Support Tickets</h1>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -872,7 +872,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
               setTktDesc('');
             }}
             noValidate
-            className="bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-4 max-w-2xl"
+            className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-6 space-y-4 max-w-2xl"
           >
             <h2 className="font-display text-base font-bold">Raise a Support Request</h2>
             <select
@@ -927,7 +927,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
           <div className="space-y-3">
             {tickets.map((t) => (
               <Card key={t.id} padding="sm">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-[#F26522]">
                     {t.id} · {t.category}
                   </span>
@@ -950,7 +950,7 @@ export const SeekerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'settings' && (
         <Card padding="md" className="max-w-2xl space-y-5">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Seeker Account Settings</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Seeker Account Settings</h1>
           <label className="flex items-center justify-between gap-4 py-3 border-b border-[#E5E7EB] cursor-pointer">
             <div>
               <div className="text-sm font-semibold text-[#111111]">

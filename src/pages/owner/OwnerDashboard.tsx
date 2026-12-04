@@ -107,15 +107,15 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
       {activeTab === 'overview' && (
         <div className="space-y-6">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               Manage Your Properties
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Manage your flats, houses, single rooms, PG beds, and direct seeker enquiries with zero brokerage.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               { label: 'My Listings', value: stats.totalListings, to: '/owner/properties' },
               { label: 'Pending Approval', value: stats.pendingApproval, tab: 'approval' },
@@ -126,10 +126,10 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                 key={k.label}
                 type="button"
                 onClick={() => (k.to ? navigate(k.to) : handleSelectTab(k.tab!))}
-                className="text-left bg-white border border-[#E5E7EB] rounded-xl p-5 hover:border-[#F26522] transition-colors"
+                className="text-left bg-white border border-[#E5E7EB] rounded-xl p-3.5 sm:p-5 hover:border-[#F26522] transition-colors min-w-0"
               >
                 <div className="text-xs text-[#6B7280]">{k.label}</div>
-                <div className="mt-2 font-display text-3xl font-bold text-[#F26522] tabular-nums">
+                <div className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-3xl font-bold text-[#F26522] tabular-nums">
                   {k.value}
                 </div>
               </button>
@@ -137,7 +137,7 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
           </div>
 
           <Card padding="md">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="font-display text-base font-bold text-[#111111]">
                 Recent Listing Statuses
               </h2>
@@ -152,15 +152,15 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
               {ownerListings.map((p) => (
                 <div
                   key={p.id}
-                  className="p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3"
+                  className="p-3.5 sm:p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-mono text-[#F26522] font-semibold">
                       {p.id} · {p.locality}
                     </div>
                     <div className="font-display text-sm font-bold text-[#111111]">{p.title}</div>
                   </div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <VerificationBadge level={p.verificationLevel} />
                     <ApprovalStatusTag status={p.approvalStatus} />
                   </div>
@@ -173,8 +173,8 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'listings' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               My Listings ({ownerListings.length})
             </h1>
             <Link to="/owner/add">
@@ -190,14 +190,14 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                 padding="sm"
                 className="flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
-                <div className="flex items-start gap-4">
+                <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 min-w-0">
                   <img
                     src={p.images[0]}
                     alt={p.title}
-                    className="w-24 h-20 rounded-lg object-cover shrink-0 bg-[#F7F7F5]"
+                    className="w-full sm:w-24 h-40 sm:h-20 rounded-lg object-cover shrink-0 bg-[#F7F7F5]"
                   />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#6B7280]">
                       <span className="font-mono font-semibold text-[#F26522]">{p.id}</span>
                       <span>·</span>
                       <span>{p.propertyType}</span>
@@ -335,14 +335,14 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'leads' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Owner Lead Inbox ({ownerLeads.length})
           </h1>
           <div className="space-y-4">
             {ownerLeads.map((enq) => (
               <Card key={enq.id} padding="sm" className="space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-mono font-semibold text-[#F26522]">
                       {enq.id} · {enq.propertyId} · {enq.createdAt}
                     </div>
@@ -353,14 +353,14 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                       Property: {enq.propertyTitle} · Move-in: {enq.moveInDate}
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-md bg-[#FFF3EC] text-[#F26522] text-xs font-semibold">
+                  <span className="px-2.5 py-1 rounded-md bg-[#FFF3EC] text-[#F26522] text-xs font-semibold shrink-0">
                     {enq.status}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] space-y-2">
+                <div className="p-3 sm:p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] space-y-2">
                   {enq.messages.map((m) => (
-                    <div key={m.id} className="text-sm">
+                    <div key={m.id} className="text-sm break-words">
                       <span className="font-semibold text-[#F26522]">{m.senderName}: </span>
                       <span className="text-[#111111]">{m.text}</span>
                     </div>
@@ -375,7 +375,7 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                   noValidate
                   className="space-y-1.5"
                 >
-                  <div className="flex gap-2">
+                  <div className="flex flex-col min-[380px]:flex-row gap-2">
                     <input
                       value={replyDrafts[enq.id] || ''}
                       onChange={(e) => {
@@ -389,7 +389,7 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                         }
                       }}
                       placeholder="Reply directly to seeker..."
-                      className={`flex-1 h-10 px-3 rounded-lg border text-sm ${
+                      className={`flex-1 min-w-0 h-10 px-3 rounded-lg border text-sm ${
                         replyErrors[enq.id] ? 'border-red-500' : 'border-[#E5E7EB]'
                       }`}
                     />
@@ -397,6 +397,7 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
                       type="submit"
                       variant="primary"
                       icon={<Send className="w-3.5 h-3.5" />}
+                      className="w-full min-[380px]:w-auto"
                     >
                       Reply
                     </Button>
@@ -464,31 +465,31 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
       {activeTab === 'pg-inventory' && (
         <div className="space-y-5">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               PG Bed Availability Inventory
             </h1>
-            <p className="text-sm text-[#6B7280]">
+            <p className="text-xs sm:text-sm text-[#6B7280]">
               Adjust available beds in real time — updates immediately on public PG Detail pages.
             </p>
           </div>
           {pgListings.map((pg) => (
             <Card key={pg.id} padding="md" className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
                   <span className="font-mono text-xs text-[#F26522] font-semibold">{pg.id}</span>
-                  <h2 className="font-display text-lg font-bold text-[#111111]">{pg.title}</h2>
+                  <h2 className="font-display text-base sm:text-lg font-bold text-[#111111]">{pg.title}</h2>
                 </div>
-                <Link to={`/pg/${pg.id}`} className="text-xs font-semibold text-[#F26522] underline">
+                <Link to={`/pg/${pg.id}`} className="text-xs font-semibold text-[#F26522] underline shrink-0">
                   Preview PG Page
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {pg.pgOptions?.map((opt) => (
                   <div
                     key={opt.label}
-                    className="p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex items-center justify-between gap-3"
+                    className="p-3.5 sm:p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm font-semibold text-[#111111]">{opt.label}</div>
                       <div className="text-xs text-[#6B7280] tabular-nums">
                         {formatINR(opt.monthlyRent, 'month')} · {opt.bedsAvailable} / {opt.totalBeds} free
@@ -570,16 +571,16 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'boost' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Boost &amp; Owner Services (Demo)
           </h1>
-          <p className="text-sm text-[#6B7280]">
+          <p className="text-xs sm:text-sm text-[#6B7280]">
             Simulated Spotlight boost prioritizes your verified listing in search results and generates a demo invoice.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {ownerListings.map((p) => (
-              <Card key={p.id} padding="sm" className="flex items-center justify-between gap-4">
-                <div>
+              <Card key={p.id} padding="sm" className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <div className="text-xs font-mono text-[#F26522]">{p.id}</div>
                   <div className="font-display text-sm font-bold text-[#111111]">{p.title}</div>
                   <div className="text-xs text-[#6B7280] mt-1">
@@ -601,7 +602,7 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'invoices' && (
         <div className="space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Invoices (Demo Billing)</h1>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Invoices (Demo Billing)</h1>
           <Table
             data={invoices}
             rowKey={(inv) => inv.id}
@@ -641,12 +642,12 @@ export const OwnerDashboard: React.FC<{ initialTab?: string }> = ({
 
       {activeTab === 'referrals' && (
         <Card padding="md" className="max-w-2xl space-y-4">
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Owner Referrals</h1>
-          <p className="text-sm text-[#6B7280]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">Owner Referrals</h1>
+          <p className="text-xs sm:text-sm text-[#6B7280]">
             Invite fellow homeowners in Anand &amp; Vallabh Vidyanagar to list broker-free and earn a free 14-day Spotlight Boost credit.
           </p>
-          <div className="p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex items-center justify-between gap-4">
-            <span className="font-mono text-base font-bold text-[#F26522]">ZBP-RAMESH-201</span>
+          <div className="p-3.5 sm:p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-sm sm:text-base font-bold text-[#F26522]">ZBP-RAMESH-201</span>
             <Button
               variant="primary"
               size="small"

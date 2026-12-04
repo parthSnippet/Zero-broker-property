@@ -71,16 +71,16 @@ export const AdminSettings: React.FC = () => {
       onSelectTab={() => {}}
     >
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               Platform Controls, Geo &amp; Audit Logs
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Manage Anand launch localities, SEO metadata, notification templates, payouts ledger, and demo reset.
             </p>
           </div>
-          <div className="flex flex-wrap gap-1.5 bg-white border border-[#E5E7EB] p-1 rounded-lg">
+          <div className="flex flex-wrap gap-1.5 bg-white border border-[#E5E7EB] p-1 rounded-lg max-w-full">
             {[
               { id: 'geo', label: 'Geo Manager' },
               { id: 'content', label: 'SEO & Templates' },
@@ -105,10 +105,10 @@ export const AdminSettings: React.FC = () => {
         </div>
 
         {subTab === 'geo' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {geoLocalities.map((g) => (
-              <Card key={g.name} padding="sm" className="flex items-center justify-between gap-4">
-                <div>
+              <Card key={g.name} padding="sm" className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <div className="font-display text-base font-bold text-[#111111]">{g.name}</div>
                   <div className="text-xs text-[#6B7280] tabular-nums">
                     PIN {g.pinCode} · Avg 2 BHK: {formatINR(g.avgRent2BHK, 'month')}

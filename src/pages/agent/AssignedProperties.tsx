@@ -43,10 +43,10 @@ export const AssignedProperties: React.FC = () => {
     >
       <div className="space-y-5">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Assigned Anand Properties ({assignedVisits.length})
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Properties scheduled for L4 physical ownership and safety inspection.
           </p>
         </div>

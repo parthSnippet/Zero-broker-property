@@ -98,10 +98,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           </button>
         </div>
 
-        <div className="flex-1 p-5 flex flex-col justify-between gap-3">
+        <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs text-[#6B7280]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
                 <span className="font-semibold text-[#F26522]">{property.propertyType}</span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 font-medium text-[#111111]">
@@ -112,20 +112,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               <VerificationBadge level={property.verificationLevel} />
             </div>
 
-            <HeadingTag className="mt-2 font-display text-lg font-semibold text-[#111111] group-hover:text-[#F26522] transition-colors duration-150">
+            <HeadingTag className="mt-2 font-display text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#F26522] transition-colors duration-150">
               {property.title}
             </HeadingTag>
 
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6B7280]">
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6B7280] min-w-0">
               <MapPin className="w-3.5 h-3.5 shrink-0 text-[#F26522]" />
-              <span>{property.locality}, Anand</span>
+              <span className="shrink-0">{property.locality}, Anand</span>
               <span aria-hidden="true">·</span>
               <span className="truncate">{property.landmark}</span>
             </p>
           </div>
 
-          <div className="pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3.5 text-xs text-[#6B7280] tabular-nums">
+          <div className="pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#6B7280] tabular-nums">
               {property.bedrooms > 0 && (
                 <span className="inline-flex items-center gap-1">
                   <BedDouble className="w-3.5 h-3.5" /> {property.bedrooms} {t.card.bed}
@@ -140,7 +140,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               <span>{property.furnishing}</span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 w-full sm:w-auto">
               <div className="font-display text-lg font-bold text-[#111111] tabular-nums">
                 {formatINR(property.price, property.priceUnit)}
               </div>
@@ -191,9 +191,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
       </div>
 
-      <div className="flex-1 p-5 flex flex-col justify-between">
+      <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
             <span className="font-semibold text-[#F26522]">{property.propertyType}</span>
             <span className="inline-flex items-center gap-1 font-medium text-[#111111]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#F26522]" />
@@ -201,25 +201,25 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             </span>
           </div>
 
-          <HeadingTag className="mt-1.5 font-display text-base font-semibold text-[#111111] line-clamp-1 group-hover:text-[#F26522] transition-colors duration-150">
+          <HeadingTag className="mt-1.5 font-display text-base font-semibold text-[#111111] line-clamp-2 sm:line-clamp-1 group-hover:text-[#F26522] transition-colors duration-150">
             {property.title}
           </HeadingTag>
 
           <p className="mt-1 flex items-center gap-1 text-sm text-[#6B7280] truncate">
             <MapPin className="w-3.5 h-3.5 shrink-0 text-[#F26522]" />
-            <span>{property.locality}, Anand</span>
+            <span className="truncate">{property.locality}, Anand</span>
           </p>
         </div>
 
         <div className="mt-4 pt-3.5 border-t border-[#E5E7EB]">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
             <span className="font-display text-lg font-bold text-[#111111] tabular-nums">
               {formatINR(property.price, property.priceUnit)}
             </span>
             <span className="text-xs text-[#6B7280]">{property.furnishing}</span>
           </div>
-          <div className="mt-2.5 flex items-center justify-between gap-2 text-xs text-[#6B7280] tabular-nums">
-            <div className="flex items-center gap-2 truncate">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
               {property.bedrooms > 0 && (
                 <span>
                   {property.bedrooms} {t.card.bhk}

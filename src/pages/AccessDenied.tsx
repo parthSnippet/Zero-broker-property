@@ -22,16 +22,16 @@ export const AccessDenied: React.FC<AccessDeniedProps> = ({ requiredRoles }) => 
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-[#F7F7F5] flex items-center justify-center px-3.5 sm:px-4 py-8 sm:py-12">
       <Card padding="lg" className="max-w-lg w-full text-center">
-        <div className="w-14 h-14 mx-auto rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center">
-          <ShieldAlert className="w-7 h-7" />
+        <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center">
+          <ShieldAlert className="w-6 h-6 sm:w-7 sm:h-7" />
         </div>
 
-        <h1 className="mt-5 font-display text-2xl font-bold text-[#111111]">
+        <h1 className="mt-4 sm:mt-5 font-display text-xl sm:text-2xl font-bold text-[#111111]">
           Access Restricted for Your Role
         </h1>
-        <p className="mt-2 text-sm text-[#6B7280] leading-relaxed">
+        <p className="mt-2 text-xs sm:text-sm text-[#6B7280] leading-relaxed">
           You do not have permission to view this portal section.
           {requiredRoles && requiredRoles.length > 0 && (
             <>
@@ -46,7 +46,7 @@ export const AccessDenied: React.FC<AccessDeniedProps> = ({ requiredRoles }) => 
         </p>
 
         {user && (
-          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] text-xs text-[#6B7280]">
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] text-xs text-[#6B7280] max-w-full">
             <span>Signed in as</span>
             <strong className="text-[#111111]">{user.name}</strong>
             <Badge variant="orange" size="sm">
@@ -55,7 +55,7 @@ export const AccessDenied: React.FC<AccessDeniedProps> = ({ requiredRoles }) => 
           </div>
         )}
 
-        <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           {user && (
             <Button
               variant="primary"

@@ -63,10 +63,10 @@ export const SavedProperties: React.FC = () => {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               Saved Properties ({savedProperties.length})
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Shortlisted zero-brokerage flats, rooms, and PGs in Anand.
             </p>
           </div>

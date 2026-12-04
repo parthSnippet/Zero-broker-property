@@ -44,15 +44,15 @@ export const AgentDashboard: React.FC = () => {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Your Field Operations Dashboard
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Physical L4 property inspections across Vallabh Vidyanagar, Bakrol, and Karamsad.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: 'Assigned Visits', value: stats.totalAssigned, to: '/agent/properties' },
             { label: 'Pending Inspections', value: stats.pendingCount, to: '/agent/tasks' },
@@ -63,10 +63,10 @@ export const AgentDashboard: React.FC = () => {
               key={k.label}
               type="button"
               onClick={() => navigate(k.to)}
-              className="text-left bg-white border border-[#E5E7EB] rounded-xl p-5 hover:border-[#F26522] transition-colors"
+              className="text-left bg-white border border-[#E5E7EB] rounded-xl p-3.5 sm:p-5 hover:border-[#F26522] transition-colors min-w-0"
             >
               <div className="text-xs text-[#6B7280]">{k.label}</div>
-              <div className="mt-2 font-display text-3xl font-bold text-[#F26522] tabular-nums">
+              <div className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-3xl font-bold text-[#F26522] tabular-nums">
                 {k.value}
               </div>
             </button>
@@ -74,7 +74,7 @@ export const AgentDashboard: React.FC = () => {
         </div>
 
         <Card padding="md" className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-bold text-[#111111]">
               Today&apos;s Scheduled Field Schedule
             </h2>
@@ -86,9 +86,9 @@ export const AgentDashboard: React.FC = () => {
             {assignedVisits.map((fv) => (
               <div
                 key={fv.id}
-                className="p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3"
+                className="p-3.5 sm:p-4 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs font-mono font-semibold text-[#F26522]">
                     {fv.id} · {fv.propertyId} · {fv.scheduledSlot}
                   </div>
@@ -96,11 +96,11 @@ export const AgentDashboard: React.FC = () => {
                     {fv.propertyTitle}
                   </div>
                   <div className="text-xs text-[#6B7280] flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#F26522]" />
-                    {fv.locality} · Owner: {fv.ownerName}
+                    <MapPin className="w-3.5 h-3.5 text-[#F26522] shrink-0" />
+                    <span className="truncate">{fv.locality} · Owner: {fv.ownerName}</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   {fv.checkedIn && (
                     <Badge variant="orange" size="sm" icon={<Navigation className="w-3 h-3" />}>
                       GPS Checked In

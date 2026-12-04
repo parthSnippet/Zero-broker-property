@@ -67,7 +67,7 @@ export function Table<T>({
   }
 
   return (
-    <div className={`bg-white border border-[#E5E7EB] rounded-xl overflow-hidden ${className}`}>
+    <div className={`w-full bg-white border border-[#E5E7EB] rounded-xl overflow-hidden ${className}`}>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
@@ -75,7 +75,7 @@ export function Table<T>({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`py-3 px-4 font-medium ${
+                  className={`py-3 px-3.5 sm:px-4 font-medium whitespace-nowrap ${
                     col.align === 'right'
                       ? 'text-right'
                       : col.align === 'center'
@@ -86,7 +86,7 @@ export function Table<T>({
                   {col.header}
                 </th>
               ))}
-              {actions && <th className="py-3 px-4 font-medium text-right">{actionsHeader}</th>}
+              {actions && <th className="py-3 px-3.5 sm:px-4 font-medium text-right whitespace-nowrap">{actionsHeader}</th>}
             </tr>
           </thead>
           <tbody>
@@ -101,7 +101,7 @@ export function Table<T>({
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`py-3.5 px-4 ${
+                    className={`py-3 sm:py-3.5 px-3.5 sm:px-4 ${
                       col.align === 'right'
                         ? 'text-right'
                         : col.align === 'center'
@@ -114,7 +114,7 @@ export function Table<T>({
                 ))}
                 {actions && (
                   <td
-                    className="py-3.5 px-4 text-right whitespace-nowrap"
+                    className="py-3 sm:py-3.5 px-3.5 sm:px-4 text-right whitespace-nowrap"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="inline-flex items-center justify-end gap-2">{actions(row)}</div>
@@ -127,7 +127,7 @@ export function Table<T>({
       </div>
 
       {pageSize && totalPages > 1 && (
-        <div className="px-4 py-3 border-t border-[#E5E7EB] bg-[#F7F7F5] flex items-center justify-between gap-3 text-xs text-[#6B7280]">
+        <div className="px-3.5 sm:px-4 py-3 border-t border-[#E5E7EB] bg-[#F7F7F5] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs text-[#6B7280]">
           <span className="tabular-nums">
             Page {safePage} of {totalPages} · {data.length} total
           </span>

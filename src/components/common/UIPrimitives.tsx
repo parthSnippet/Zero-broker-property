@@ -18,14 +18,14 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
   if (variant === 'header') {
     return (
-      <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none">
+      <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none max-w-full">
         <img
           src={BRAND_LOGO_MOBILE_PATH}
           alt="ZERO BROKER — Buy | Sell | Rent"
           width={300}
           height={62}
           decoding="async"
-          className="block sm:hidden h-10 w-auto max-w-[168px] object-contain shrink-0"
+          className="block sm:hidden h-7 min-[360px]:h-8 min-[400px]:h-9 w-auto max-w-[108px] min-[360px]:max-w-[130px] min-[400px]:max-w-[148px] object-contain shrink-0"
         />
         <img
           src={BRAND_LOGO_DESKTOP_PATH}
@@ -41,28 +41,28 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
 
   if (variant === 'compact') {
     return (
-      <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none">
+      <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none max-w-full">
         <img
           src={BRAND_LOGO_DESKTOP_PATH}
           alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
           width={336}
           height={78}
           decoding="async"
-          className="h-11 sm:h-12 w-auto max-w-[218px] object-contain shrink-0"
+          className="h-9 sm:h-12 w-auto max-w-[180px] sm:max-w-[218px] object-contain shrink-0"
         />
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none">
+    <span className="inline-flex items-center whitespace-nowrap shrink-0 select-none max-w-full">
       <img
         src={BRAND_LOGO_FULL_PATH}
         alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
         width={336}
         height={82}
         decoding="async"
-        className="h-14 sm:h-16 w-auto max-w-[280px] object-contain shrink-0"
+        className="h-11 sm:h-16 w-auto max-w-[210px] sm:max-w-[280px] object-contain shrink-0"
       />
     </span>
   );
@@ -108,7 +108,7 @@ export const ToastContainer: React.FC = () => {
       role="region"
       aria-label="Notifications"
       aria-live="polite"
-      className="fixed top-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-[380px] pointer-events-none"
+      className="fixed top-3 right-3 sm:top-4 sm:right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-1.5rem)] sm:w-[380px] pointer-events-none"
     >
       {toasts.map((t) => (
         <div

@@ -33,13 +33,13 @@ export const ListPropertyLandingPage: React.FC = () => {
       : '/register?role=owner';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-6 sm:space-y-10">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'List Property' }]} />
-      <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 sm:p-10">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-10">
         <p className="text-xs font-semibold text-[#F26522]">
           Direct Owner-to-Customer · Zero Commission
         </p>
-      <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#111111]">
+      <h1 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-[#111111]">
         Sell or Rent Out Your Property with Zero Brokerage
       </h1>
       <p className="mt-3 text-base text-[#6B7280] max-w-2xl leading-relaxed">
@@ -92,11 +92,11 @@ export const ListPropertyLandingPage: React.FC = () => {
 };
 
 export const AboutUsPage: React.FC = () => (
-  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+  <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-6 sm:space-y-8">
     <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-8">
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8">
       <p className="text-xs font-semibold text-[#F26522]">About ZERO BROKER PROPERTY</p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">
+      <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
         Built for Transparent, Broker-Free Living
       </h1>
       <p className="mt-4 text-sm text-[#6B7280] leading-relaxed">
@@ -118,7 +118,7 @@ export const AboutUsPage: React.FC = () => (
       </div>
     </div>
 
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-8">
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8">
       <h2 className="font-display text-xl font-bold text-[#111111]">Platform Rollout Scope</h2>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-5">
         {PLATFORM_PHASES.map((ph) => (
@@ -201,17 +201,17 @@ export const ContactUsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
       <div className="lg:col-span-5 space-y-5">
-        <h1 className="font-display text-3xl font-bold text-[#111111]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">
           Contact ZERO BROKER PROPERTY
         </h1>
         <p className="text-sm text-[#6B7280] leading-relaxed">
           Reach our Anand support desk for listing verification help, student PG onboarding, or policy clarifications.
         </p>
-        <div className="bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-4 text-sm">
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-6 space-y-4 text-sm">
           <div className="flex items-start gap-3">
             <MapPin className="w-4 h-4 text-[#F26522] mt-1 shrink-0" />
             <div>
@@ -227,12 +227,12 @@ export const ContactUsPage: React.FC = () => {
           </div>
           <div className="flex items-center gap-3">
             <Mail className="w-4 h-4 text-[#F26522] shrink-0" />
-            <span className="text-xs">support@zerobrokerproperty.demo</span>
+            <span className="text-xs break-all">support@zerobrokerproperty.demo</span>
           </div>
         </div>
       </div>
 
-      <div className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-xl p-6 sm:p-8">
+      <div className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8">
         <h2 className="font-display text-lg font-bold text-[#111111]">Send a Message</h2>
         {sent ? (
           <div className="mt-4 p-5 rounded-lg bg-[#FFF3EC] border border-[#FBD5BF]">
@@ -366,13 +366,13 @@ export const FAQsPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'FAQs' }]} />
       <div className="flex items-center gap-2 text-xs font-semibold text-[#F26522]">
         <HelpCircle className="w-4 h-4" />
         <span>Help & Answers</span>
       </div>
-      <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">
+      <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
         Frequently Asked Questions
       </h1>
       <div className="mt-6 space-y-3">
@@ -387,7 +387,7 @@ export const FAQsPage: React.FC = () => {
                 type="button"
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left font-display text-base font-semibold text-[#111111] cursor-pointer"
+                className="w-full px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left font-display text-sm sm:text-base font-semibold text-[#111111] cursor-pointer"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -397,7 +397,7 @@ export const FAQsPage: React.FC = () => {
                 />
               </button>
               {isOpen && (
-                <div className="px-6 pb-5 text-sm text-[#6B7280] leading-relaxed border-t border-[#E5E7EB] pt-3 animate-zbp-fade-up">
+                <div className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm text-[#6B7280] leading-relaxed border-t border-[#E5E7EB] pt-3 animate-zbp-fade-up">
                   {item.a}
                 </div>
               )}
@@ -410,11 +410,11 @@ export const FAQsPage: React.FC = () => {
 };
 
 export const HowVerificationWorksPage: React.FC = () => (
-  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+  <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-6 sm:space-y-8">
     <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'How Verification Works' }]} />
     <div>
       <p className="text-xs font-semibold text-[#F26522]">Trust & Transparency Framework</p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">
+      <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
         How Verification Works (L0 to L4)
       </h1>
       <p className="mt-2 text-sm text-[#6B7280] max-w-2xl">
@@ -426,7 +426,7 @@ export const HowVerificationWorksPage: React.FC = () => (
       {(['L0', 'L1', 'L2', 'L3', 'L4'] as VerificationLevel[]).map((lvl) => {
         const info = VERIFICATION_LEVEL_INFO[lvl];
         return (
-          <div key={lvl} className="bg-white border border-[#E5E7EB] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div key={lvl} className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-sm font-display font-bold text-[#111111]">
                 <ShieldCheck className="w-4 h-4 text-[#F26522]" />
@@ -443,14 +443,14 @@ export const HowVerificationWorksPage: React.FC = () => (
 );
 
 export const NoBrokerPolicyPage: React.FC = () => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+  <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-6">
     <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'No-Broker Policy' }]} />
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-8">
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8">
       <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#F26522]">
         <ShieldAlert className="w-4 h-4" />
         <span>Zero-Tolerance Policy</span>
       </div>
-      <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">
+      <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
         ZERO BROKER PROPERTY No-Broker Policy
       </h1>
       <p className="mt-3 text-sm text-[#6B7280] leading-relaxed">
@@ -478,11 +478,11 @@ export const PricingPage: React.FC = () => {
   const isOwner = isAuthenticated && user?.role === 'owner';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-6 sm:space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Pricing' }]} />
       <div className="text-center max-w-2xl mx-auto">
         <p className="text-xs font-semibold text-[#F26522]">Transparent Plans · Demo Billing</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">
+        <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
           Free for Seekers. Free to List for Owners.
         </h1>
         <p className="mt-2 text-sm text-[#6B7280]">
@@ -576,14 +576,14 @@ export const PricingPage: React.FC = () => {
 };
 
 export const PrivacyPolicyPage: React.FC = () => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
     <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]} />
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 space-y-4">
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8 space-y-4">
       <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#F26522]">
         <Lock className="w-4 h-4" />
         <span>Privacy-First Architecture</span>
       </div>
-      <h1 className="font-display text-3xl font-bold text-[#111111]">Privacy Policy</h1>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">Privacy Policy</h1>
       <p className="text-sm text-[#6B7280] leading-relaxed">
         ZERO BROKER PROPERTY is designed around privacy-first communication. Mobile numbers are masked on public property pages and roommate directories so neither seekers nor owners receive unsolicited spam calls.
       </p>
@@ -595,10 +595,10 @@ export const PrivacyPolicyPage: React.FC = () => (
 );
 
 export const TermsPage: React.FC = () => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
     <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Terms & Conditions' }]} />
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 space-y-4">
-      <h1 className="font-display text-3xl font-bold text-[#111111]">Terms and Conditions</h1>
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8 space-y-4">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">Terms and Conditions</h1>
       <p className="text-sm text-[#6B7280] leading-relaxed">
         1. Eligibility: Users must be 18 years or older to list properties, book visits, or submit rental/purchase enquiries.
       </p>
@@ -648,25 +648,25 @@ export const ReportPropertyPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-3xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Report Property' }]} />
-      <div className="bg-white border border-[#E5E7EB] rounded-xl p-8">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-red-700">
           <Flag className="w-4 h-4" />
           <span>Trust & Safety</span>
         </div>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[#111111]">Report a Property</h1>
+        <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">Report a Property</h1>
         <p className="mt-2 text-sm text-[#6B7280]">
           Spot a broker posing as an owner, inaccurate rent, or unavailable listing? Submit a report directly to our Admin Moderation queue.
         </p>
 
         {submitted ? (
-          <div className="mt-6 p-5 rounded-lg bg-[#FFF3EC] border border-[#FBD5BF]">
+          <div className="mt-6 p-4 sm:p-5 rounded-lg bg-[#FFF3EC] border border-[#FBD5BF]">
             <div className="font-semibold text-[#111111]">Report Submitted</div>
             <p className="mt-1 text-xs text-[#6B7280]">
               You can inspect and resolve this report inside Admin Console → Reports and Appeals.
             </p>
-            <div className="mt-4 flex gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 to="/admin"
                 className="px-4 py-2 rounded-lg bg-[#F26522] text-white text-xs font-semibold"

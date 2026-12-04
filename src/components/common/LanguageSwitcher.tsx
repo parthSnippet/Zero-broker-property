@@ -47,7 +47,7 @@ export const LanguageSwitcher: React.FC = () => {
         aria-expanded={open}
         aria-label={`${t.nav.chooseLanguage}: ${activeOption.nativeLabel}`}
         title={t.nav.chooseLanguage}
-        className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+        className={`inline-flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-2 min-[380px]:px-2.5 rounded-lg border text-[11px] min-[380px]:text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap cursor-pointer ${
           open
             ? 'border-[#F26522] bg-[#FFF3EC] text-[#F26522]'
             : 'border-[#E5E7EB] bg-white text-[#111111] hover:border-[#F26522] hover:text-[#F26522]'
@@ -57,7 +57,7 @@ export const LanguageSwitcher: React.FC = () => {
         <span className="xl:hidden">{activeOption.shortCode}</span>
         <span className="hidden xl:inline">{activeOption.nativeLabel}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
+          className={`w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#6B7280] transition-transform duration-150 ${
             open ? 'rotate-180 text-[#F26522]' : ''
           }`}
         />
@@ -67,7 +67,7 @@ export const LanguageSwitcher: React.FC = () => {
         <div
           role="listbox"
           aria-label={t.nav.languageLabel}
-          className="absolute right-0 mt-1.5 w-44 rounded-xl border border-[#E5E7EB] bg-white shadow-lg p-1.5 z-50 animate-zbp-drawer-in"
+          className="absolute right-0 mt-1.5 w-44 max-w-[calc(100vw-1.5rem)] rounded-xl border border-[#E5E7EB] bg-white shadow-lg p-1.5 z-50 animate-zbp-drawer-in"
         >
           <div className="px-2.5 py-1 text-[11px] font-medium text-[#6B7280]">
             {t.nav.chooseLanguage}

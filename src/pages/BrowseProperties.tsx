@@ -109,10 +109,10 @@ export const BrowseProperties: React.FC<BrowsePropertiesProps> = ({
       : effectiveTitle;
 
   return (
-    <div className="zbp-container py-8">
+    <div className="zbp-container py-5 sm:py-8">
       <Breadcrumbs items={breadcrumbItems} />
 
-      <div className="pb-6 border-b border-[#E5E7EB] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="pb-5 sm:pb-6 border-b border-[#E5E7EB] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <PageHeading
           eyebrow={t.browse.eyebrow}
           title={resolvedPageTitle}
@@ -120,7 +120,7 @@ export const BrowseProperties: React.FC<BrowsePropertiesProps> = ({
           size="lg"
         />
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full md:w-auto">
           <Button
             variant="outline"
             onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
@@ -142,7 +142,7 @@ export const BrowseProperties: React.FC<BrowsePropertiesProps> = ({
             aria-label="Sort listings"
             value={search.sortBy}
             onChange={(e) => search.setSortBy(e.target.value as typeof search.sortBy)}
-            className="h-10 px-3 rounded-lg border border-[#E5E7EB] bg-white text-sm text-[#111111]"
+            className="h-10 px-3 rounded-lg border border-[#E5E7EB] bg-white text-sm text-[#111111] flex-1 min-w-[140px] sm:flex-initial"
           >
             <option value="featured">{t.browse.sortFeatured}</option>
             <option value="price_asc">{t.browse.sortPriceAsc}</option>
@@ -150,7 +150,7 @@ export const BrowseProperties: React.FC<BrowsePropertiesProps> = ({
             <option value="verified">{t.browse.sortVerified}</option>
           </select>
 
-          <div className="inline-flex rounded-lg border border-[#E5E7EB] bg-white p-0.5">
+          <div className="inline-flex rounded-lg border border-[#E5E7EB] bg-white p-0.5 shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
@@ -175,13 +175,13 @@ export const BrowseProperties: React.FC<BrowsePropertiesProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="mt-5 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         <aside className="hidden lg:block lg:col-span-3 bg-white border border-[#E5E7EB] rounded-xl p-5 sticky top-20">
           {filterPanel}
         </aside>
 
         {mobileFiltersOpen && (
-          <div className="lg:hidden bg-white border border-[#E5E7EB] rounded-xl p-5 animate-zbp-drawer-in">
+          <div className="lg:hidden bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 animate-zbp-drawer-in">
             {filterPanel}
           </div>
         )}

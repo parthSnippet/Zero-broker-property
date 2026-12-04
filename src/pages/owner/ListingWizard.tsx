@@ -319,19 +319,19 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
 
   if (submittedId) {
     return (
-      <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 text-center max-w-xl mx-auto">
-        <CheckCircle2 className="w-12 h-12 text-[#F26522] mx-auto" />
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#111111]">
+      <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 sm:p-8 text-center max-w-xl mx-auto">
+        <CheckCircle2 className="w-11 h-11 sm:w-12 sm:h-12 text-[#F26522] mx-auto" />
+        <h1 className="mt-4 font-display text-xl sm:text-2xl font-bold text-[#111111]">
           Listing {submittedId} Submitted!
         </h1>
-        <p className="mt-2 text-sm text-[#6B7280]">
+        <p className="mt-2 text-xs sm:text-sm text-[#6B7280]">
           Your property is now in <strong>My Listings</strong> with <strong>Pending</strong> status and has been queued in the <strong>Admin Console → Listing Moderation</strong>. Once approved by Admin, it automatically appears in public search!
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => onComplete(submittedId)}
-            className="px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold"
           >
             View in My Listings
           </button>
@@ -341,21 +341,21 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
   }
 
   return (
-    <div className="bg-white border border-[#E5E7EB] rounded-xl p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
-        <div>
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-[#E5E7EB]">
+        <div className="min-w-0">
           <span className="text-xs font-semibold text-[#F26522]">
             Step {step + 1} of {WIZARD_STEPS.length} · {WIZARD_STEPS[step]}
           </span>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-lg sm:text-2xl font-bold text-[#111111]">
             {isEditing ? `Edit Listing ${initialProperty?.id}` : 'Add New Zero-Broker Property'}
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => handleFinish('Draft')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#111111] hover:bg-[#F7F7F5]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#111111] hover:bg-[#F7F7F5]"
           >
             <Save className="w-3.5 h-3.5" />
             Save Draft
@@ -364,7 +364,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
             <button
               type="button"
               onClick={onCancel}
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-[#6B7280] hover:text-[#111111]"
+              className="px-3 py-2 rounded-lg text-xs font-medium text-[#6B7280] hover:text-[#111111]"
             >
               Cancel
             </button>
@@ -372,7 +372,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+      <div className="mt-4 sm:mt-5 grid grid-cols-2 min-[380px]:grid-cols-4 sm:grid-cols-8 gap-1.5">
         {WIZARD_STEPS.map((label, idx) => (
           <button
             key={label}
@@ -398,14 +398,14 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
         </div>
       )}
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-5 sm:mt-6 space-y-5">
         {step === 0 && (
           <div className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-[#6B7280] mb-2">
                 Phase 1 Live Categories (Anand)
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                 {(
                   [
                     { intent: 'rent', type: 'Apartment', label: 'Rent Flat / House' },
@@ -421,7 +421,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
                       setIntent(opt.intent);
                       setPropertyType(opt.type);
                     }}
-                    className={`p-4 rounded-lg border text-left transition-colors ${
+                    className={`p-3.5 sm:p-4 rounded-lg border text-left transition-colors ${
                       intent === opt.intent && propertyType === opt.type
                         ? 'border-[#F26522] bg-[#FFF3EC] text-[#111111]'
                         : 'border-[#E5E7EB] hover:border-[#F26522]'
@@ -600,9 +600,9 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
 
         {step === 3 && (
           <div className="space-y-5">
-            <div className="p-5 rounded-lg border border-dashed border-[#F26522] bg-[#FFF3EC] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <ImagePlus className="w-6 h-6 text-[#F26522]" />
+            <div className="p-4 sm:p-5 rounded-lg border border-dashed border-[#F26522] bg-[#FFF3EC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="flex items-start sm:items-center gap-3">
+                <ImagePlus className="w-6 h-6 text-[#F26522] shrink-0" />
                 <div>
                   <div className="text-sm font-semibold text-[#111111]">
                     Upload Property Photos (Mock Preview)
@@ -629,7 +629,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
               <div className="text-xs font-semibold text-[#6B7280] mb-2">
                 Quick-Add Demo Interior Photos
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-6 gap-2.5">
                 {SAMPLE_GALLERY.map((item) => (
                   <button
                     key={item.label}
@@ -682,7 +682,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
               <label className="block text-xs font-semibold text-[#6B7280] mb-2">
                 Select Amenities
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {AMENITY_CHOICES.map((am) => {
                   const checked = amenities.includes(am);
                   return (
@@ -827,24 +827,24 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
             <h2 className="font-display text-lg font-bold text-[#111111]">
               Review Before Submitting
             </h2>
-            <div className="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div>
+            <div className="p-4 sm:p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 text-sm">
+              <div className="min-w-0">
                 <div className="text-xs text-[#6B7280]">Headline</div>
-                <div className="font-semibold text-[#111111]">{title}</div>
+                <div className="font-semibold text-[#111111] break-words">{title}</div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs text-[#6B7280]">Price & Locality</div>
                 <div className="font-semibold text-[#F26522] tabular-nums">
                   {formatINR(price, intent === 'buy' ? 'total' : 'month')} · {locality}
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs text-[#6B7280]">Configuration</div>
                 <div>
                   {propertyType} · {bedrooms} BHK · {areaSqFt} sq.ft · {furnishing}
                 </div>
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs text-[#6B7280]">Verification Document</div>
                 <div>{docUploaded}</div>
               </div>
@@ -853,12 +853,12 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
         )}
       </div>
 
-      <div className="mt-8 pt-5 border-t border-[#E5E7EB] flex items-center justify-between">
+      <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           disabled={step === 0}
           onClick={() => setStep((s) => Math.max(0, s - 1))}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#E5E7EB] text-sm font-medium disabled:opacity-40 hover:bg-[#F7F7F5]"
+          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-lg border border-[#E5E7EB] text-sm font-medium disabled:opacity-40 hover:bg-[#F7F7F5]"
         >
           <ChevronLeft className="w-4 h-4" />
           Previous
@@ -868,7 +868,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316]"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316]"
           >
             Next Step
             <ChevronRight className="w-4 h-4" />
@@ -877,7 +877,7 @@ export const ListingWizard: React.FC<ListingWizardProps> = ({
           <button
             type="button"
             onClick={() => handleFinish('Pending')}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316]"
+            className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-lg bg-[#F26522] text-white text-sm font-semibold hover:bg-[#D95316]"
           >
             <CheckCircle2 className="w-4 h-4" />
             {isEditing ? 'Save Updated Listing' : 'Submit for Verification'}

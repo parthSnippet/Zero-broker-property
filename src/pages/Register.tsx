@@ -287,7 +287,7 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
       <Breadcrumbs
         items={[
           { label: t.breadcrumbs.home, to: '/' },
@@ -296,7 +296,7 @@ export const Register: React.FC = () => {
         ]}
       />
       <Card padding="lg">
-        <div className="pb-5 mb-6 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-4">
+        <div className="pb-4 sm:pb-5 mb-5 sm:mb-6 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <BrandLogo variant="prominent" />
           <Link
             to={
@@ -312,12 +312,12 @@ export const Register: React.FC = () => {
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-3">
           <div>
             <span className="text-xs font-semibold text-[#F26522]">
               Zero Brokerage · Direct Owner &amp; Seeker Onboarding
             </span>
-            <h1 className="mt-1 font-display text-2xl font-bold text-[#111111]">
+            <h1 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#111111]">
               {t.auth.createAccountTitle}
             </h1>
             <p className="mt-1 text-sm text-[#6B7280]">{t.auth.createAccountSubtitle}</p>
@@ -546,7 +546,7 @@ export const Register: React.FC = () => {
                 Verify your 10-digit mobile number with a 6-digit OTP to prevent fake accounts and bot signups.
               </p>
 
-              <div className="flex flex-wrap items-start gap-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-start gap-2">
                 <Button
                   variant={otpSentToPhone ? 'outline' : 'primary'}
                   size="medium"
@@ -559,7 +559,7 @@ export const Register: React.FC = () => {
 
                 {otpSentToPhone && !mobileVerified && (
                   <>
-                    <div className="flex-1 min-w-[160px]">
+                    <div className="w-full sm:flex-1 sm:min-w-[160px] min-w-0">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -577,25 +577,27 @@ export const Register: React.FC = () => {
                         className="font-mono tracking-widest"
                       />
                     </div>
-                    <Button
-                      variant="secondary"
-                      size="medium"
-                      disabled={otpLoading}
-                      onClick={() => handleVerifyMobileOtp()}
-                    >
-                      Verify Mobile OTP
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="medium"
-                      disabled={otpLoading}
-                      onClick={() => {
-                        setOtpInput(STATIC_DEMO_OTP);
-                        void handleVerifyMobileOtp(STATIC_DEMO_OTP);
-                      }}
-                    >
-                      Fill {STATIC_DEMO_OTP}
-                    </Button>
+                    <div className="grid grid-cols-2 sm:flex gap-2">
+                      <Button
+                        variant="secondary"
+                        size="medium"
+                        disabled={otpLoading}
+                        onClick={() => handleVerifyMobileOtp()}
+                      >
+                        Verify OTP
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="medium"
+                        disabled={otpLoading}
+                        onClick={() => {
+                          setOtpInput(STATIC_DEMO_OTP);
+                          void handleVerifyMobileOtp(STATIC_DEMO_OTP);
+                        }}
+                      >
+                        Fill {STATIC_DEMO_OTP}
+                      </Button>
+                    </div>
                   </>
                 )}
               </div>

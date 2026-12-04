@@ -39,7 +39,7 @@ export const Roommates: React.FC = () => {
       : '/login?next=/seeker/profile&intent=seeker';
 
   return (
-    <div className="zbp-container py-8">
+    <div className="zbp-container py-5 sm:py-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Roommates' }]} />
       <PageHeading
         eyebrow="Student & Young Professional Community · Anand"
@@ -121,21 +121,21 @@ export const Roommates: React.FC = () => {
             className="flex flex-col justify-between gap-4 hover:border-[#F26522]/60 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             <div>
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-[#FFF3EC] text-[#F26522] font-display font-bold text-lg flex items-center justify-center shrink-0">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFF3EC] text-[#F26522] font-display font-bold text-lg flex items-center justify-center shrink-0">
                     {rm.name.charAt(0)}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="font-display text-lg font-bold text-[#111111]">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <h2 className="font-display text-base sm:text-lg font-bold text-[#111111]">
                         {rm.name}, {rm.age}
                       </h2>
                       <span className="text-xs text-[#6B7280]">· {rm.gender}</span>
                     </div>
                     <p className="text-xs font-medium text-[#F26522] flex items-center gap-1 mt-0.5">
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      {rm.occupation} · {rm.institutionOrCompany}
+                      <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{rm.occupation} · {rm.institutionOrCompany}</span>
                     </p>
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export const Roommates: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-[#F26522] tabular-nums">
                 {rm.matchScore}% Lifestyle Compatibility
               </div>

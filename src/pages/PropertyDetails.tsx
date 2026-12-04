@@ -205,12 +205,12 @@ export const PropertyDetails: React.FC = () => {
       : '/login?next=/seeker/enquiries&intent=seeker';
 
   return (
-    <div className="zbp-container py-8">
+    <div className="zbp-container py-5 sm:py-8">
       <SeoHead property={rawProperty} />
 
       <Breadcrumbs items={breadcrumbItems} />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
         <button
           type="button"
           onClick={() => navigate(-1)}
@@ -220,7 +220,7 @@ export const PropertyDetails: React.FC = () => {
           {t.details.backToResults}
         </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <Button
             variant="outline"
             size="small"
@@ -256,7 +256,7 @@ export const PropertyDetails: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left Main Content */}
         <div className="lg:col-span-8 space-y-6">
           <PropertyGallery images={property.images} title={property.title} />
@@ -283,7 +283,7 @@ export const PropertyDetails: React.FC = () => {
               <VerificationBadge level={property.verificationLevel} showFull />
             </div>
 
-            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#111111] leading-snug">
+            <h1 className="mt-3 font-display text-xl sm:text-3xl font-bold text-[#111111] leading-snug">
               {property.title} — {property.locality}, Anand
             </h1>
 
@@ -311,31 +311,31 @@ export const PropertyDetails: React.FC = () => {
             </div>
 
             {/* Key Price & Config Summary */}
-            <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-[#E5E7EB]">
+            <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-[#E5E7EB]">
               <div>
                 <div className="text-xs text-[#6B7280]">
                   {property.priceUnit === 'month' ? t.details.monthlyRent : t.details.salePrice}
                 </div>
-                <div className="mt-0.5 font-display text-xl font-bold text-[#F26522] tabular-nums">
+                <div className="mt-0.5 font-display text-lg sm:text-xl font-bold text-[#F26522] tabular-nums">
                   {formatINR(property.price, property.priceUnit)}
                 </div>
               </div>
               <div>
                 <div className="text-xs text-[#6B7280]">{t.details.securityDeposit}</div>
-                <div className="mt-0.5 font-display text-base font-semibold text-[#111111] tabular-nums">
+                <div className="mt-0.5 font-display text-sm sm:text-base font-semibold text-[#111111] tabular-nums">
                   {property.deposit > 0 ? formatINR(property.deposit) : t.details.notApplicable}
                 </div>
               </div>
               <div>
                 <div className="text-xs text-[#6B7280]">{t.details.configuration}</div>
-                <div className="mt-0.5 font-display text-base font-semibold text-[#111111] tabular-nums">
+                <div className="mt-0.5 font-display text-sm sm:text-base font-semibold text-[#111111] tabular-nums">
                   {property.bedrooms > 0 ? `${property.bedrooms} ${t.card.bed} · ` : ''}
                   {property.bathrooms} {t.card.bath}
                 </div>
               </div>
               <div>
                 <div className="text-xs text-[#6B7280]">{t.details.carpetArea}</div>
-                <div className="mt-0.5 font-display text-base font-semibold text-[#111111] tabular-nums">
+                <div className="mt-0.5 font-display text-sm sm:text-base font-semibold text-[#111111] tabular-nums">
                   {property.areaSqFt} {t.card.sqft}
                 </div>
               </div>
@@ -347,7 +347,7 @@ export const PropertyDetails: React.FC = () => {
             <h2 className="font-display text-lg font-bold text-[#111111]">
               {t.details.keySpecs}
             </h2>
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+            <div className="mt-4 grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 text-sm">
               <div className="p-3 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB]">
                 <span className="text-xs text-[#6B7280] block">{t.details.furnishingStatus}</span>
                 <span className="font-semibold text-[#111111] mt-0.5 block">
@@ -374,7 +374,7 @@ export const PropertyDetails: React.FC = () => {
                       {property.floorInfo}
                     </span>
                   </div>
-                  <div className="p-3 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] sm:col-span-2">
+                  <div className="p-3 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] min-[360px]:col-span-2">
                     <span className="text-xs text-[#6B7280] block">Preferred Residents</span>
                     <span className="font-semibold text-[#111111] mt-0.5 block">
                       {property.preferredTenants}
@@ -382,7 +382,7 @@ export const PropertyDetails: React.FC = () => {
                   </div>
                 </>
               ) : (
-                <div className="col-span-2 sm:col-span-3 p-3.5 rounded-lg bg-[#FFF3EC]/70 border border-[#FBD5BF] flex flex-wrap items-center justify-between gap-3">
+                <div className="min-[360px]:col-span-2 sm:col-span-3 p-3.5 rounded-lg bg-[#FFF3EC]/70 border border-[#FBD5BF] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs text-[#111111]">
                     <Lock className="w-4 h-4 text-[#F26522] shrink-0" />
                     <span>{t.details.lockedNotice}</span>
@@ -476,7 +476,7 @@ export const PropertyDetails: React.FC = () => {
               <h2 className="font-display text-lg font-bold text-[#111111]">
                 {t.details.amenitiesTitle}
               </h2>
-              <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {property.amenities.map((am) => (
                   <div key={am} className="flex items-center gap-2 text-sm text-[#111111]">
                     <CheckCircle2 className="w-4 h-4 text-[#F26522] shrink-0" />
@@ -591,7 +591,7 @@ export const PropertyDetails: React.FC = () => {
                   {t.details.loginCta}
                 </Link>
 
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 pt-1">
                   <Button
                     variant="outline"
                     size="small"

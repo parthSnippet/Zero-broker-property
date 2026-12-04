@@ -39,9 +39,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  small: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  medium: 'h-10 px-4 text-sm rounded-lg gap-2',
-  large: 'h-11 px-5 text-sm rounded-lg gap-2',
+  small: 'min-h-8 py-1.5 px-3 text-xs rounded-lg gap-1.5',
+  medium: 'min-h-10 py-2 px-4 text-sm rounded-lg gap-2',
+  large: 'min-h-11 py-2.5 px-5 text-sm rounded-lg gap-2',
 };
 
 export const Button: React.FC<ButtonProps> = ({
@@ -66,7 +66,7 @@ export const Button: React.FC<ButtonProps> = ({
       type={type}
       disabled={isDisabled}
       className={[
-        'inline-flex items-center justify-center font-semibold transition-all duration-150 ease-out active:scale-[0.98] disabled:active:scale-100 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center font-semibold transition-all duration-150 ease-out active:scale-[0.98] disabled:active:scale-100 whitespace-normal sm:whitespace-nowrap text-center leading-snug max-w-full cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
         VARIANT_CLASSES[variant],
         variant === 'link' ? 'text-xs gap-1' : SIZE_CLASSES[size],
         fullWidth ? 'w-full' : '',

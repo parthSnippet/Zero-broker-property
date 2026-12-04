@@ -7,15 +7,15 @@ export const Footer: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-white border-t border-[#E5E7EB] text-[#111111] mt-14">
-      <div className="zbp-container py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-white border-t border-[#E5E7EB] text-[#111111] mt-10 sm:mt-14">
+      <div className="zbp-container py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         <div>
           <BrandLogo variant="footer" />
-          <p className="mt-4 text-sm text-[#6B7280] leading-relaxed">{t.footer.tagline}</p>
+          <p className="mt-3 sm:mt-4 text-sm text-[#6B7280] leading-relaxed">{t.footer.tagline}</p>
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-bold text-[#111111] mb-4">
+          <h2 className="font-display text-sm font-bold text-[#111111] mb-3 sm:mb-4">
             {t.footer.col1}
           </h2>
           <ul className="space-y-2.5 text-sm text-[#6B7280]">
@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-bold text-[#111111] mb-4">
+          <h2 className="font-display text-sm font-bold text-[#111111] mb-3 sm:mb-4">
             {t.footer.col2}
           </h2>
           <ul className="space-y-2.5 text-sm text-[#6B7280]">
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-bold text-[#111111] mb-4">
+          <h2 className="font-display text-sm font-bold text-[#111111] mb-3 sm:mb-4">
             {t.footer.col3}
           </h2>
           <ul className="space-y-2.5 text-sm text-[#6B7280]">
@@ -58,7 +58,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="bg-[#F7F7F5] border-t border-[#E5E7EB]">
-        <div className="zbp-container py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280]">
+        <div className="zbp-container py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280] text-center sm:text-left">
           <span>{t.footer.copyright}</span>
           <span>{t.footer.bottomTagline}</span>
         </div>

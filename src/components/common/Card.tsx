@@ -14,9 +14,9 @@ export interface CardProps {
 
 const PADDING_MAP = {
   none: '',
-  sm: 'p-4',
-  md: 'p-5 sm:p-6',
-  lg: 'p-6 sm:p-8',
+  sm: 'p-3.5 sm:p-4',
+  md: 'p-4 sm:p-6',
+  lg: 'p-4 sm:p-8',
 };
 
 const RADIUS_MAP = {
@@ -75,7 +75,7 @@ export const Card: React.FC<CardProps> = ({
         <div
           className={`border-b ${
             background === 'tint' ? 'border-[#FBD5BF]' : 'border-[#E5E7EB]'
-          } ${padding === 'sm' ? 'px-4 py-3' : 'px-5 sm:px-6 py-4'}`}
+          } ${padding === 'sm' ? 'px-3.5 sm:px-4 py-3' : 'px-4 sm:px-6 py-3.5 sm:py-4'}`}
         >
           {header}
         </div>
@@ -85,7 +85,7 @@ export const Card: React.FC<CardProps> = ({
         <div
           className={`border-t ${
             background === 'tint' ? 'border-[#FBD5BF]' : 'border-[#E5E7EB]'
-          } ${padding === 'sm' ? 'px-4 py-3' : 'px-5 sm:px-6 py-4'}`}
+          } ${padding === 'sm' ? 'px-3.5 sm:px-4 py-3' : 'px-4 sm:px-6 py-3.5 sm:py-4'}`}
         >
           {footer}
         </div>

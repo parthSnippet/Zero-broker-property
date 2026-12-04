@@ -50,25 +50,25 @@ export const VerificationManagement: React.FC = () => {
     >
       <div className="space-y-8">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Verification &amp; Field Dispatch Management
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Review L2 utility documents, L3 walkthrough videos, and L4 field inspection assignments.
           </p>
         </div>
 
         <section className="space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#111111]">
+          <h2 className="font-display text-base sm:text-lg font-bold text-[#111111]">
             Document Review Queue ({docReviews.length})
           </h2>
           {docReviews.map((d) => (
             <Card
               key={d.id}
               padding="sm"
-              className="flex flex-wrap items-center justify-between gap-4"
+              className="flex flex-wrap items-center justify-between gap-3 sm:gap-4"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-mono text-[#F26522] font-semibold">
                   {d.id} · {d.docType}
                 </div>
@@ -77,7 +77,7 @@ export const VerificationManagement: React.FC = () => {
                 </div>
                 <div className="text-xs text-[#6B7280]">Submitted {d.submittedAt}</div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant={
                     d.status === 'Approved'
@@ -111,16 +111,16 @@ export const VerificationManagement: React.FC = () => {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#111111]">
+          <h2 className="font-display text-base sm:text-lg font-bold text-[#111111]">
             Walkthrough Video Review Queue ({videoReviews.length})
           </h2>
           {videoReviews.map((v) => (
             <Card
               key={v.id}
               padding="sm"
-              className="flex flex-wrap items-center justify-between gap-4"
+              className="flex flex-wrap items-center justify-between gap-3 sm:gap-4"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-mono text-[#F26522] font-semibold">
                   {v.id} · {v.propertyId} · {v.durationSec}s Walkthrough
                 </div>
@@ -131,7 +131,7 @@ export const VerificationManagement: React.FC = () => {
                   Owner: {v.ownerName} · Submitted {v.submittedAt}
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant={
                     v.status === 'Approved'

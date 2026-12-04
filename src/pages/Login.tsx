@@ -138,24 +138,25 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10">
       <Breadcrumbs items={[{ label: t.breadcrumbs.home, to: '/' }, { label: t.nav.login }]} />
       {isAuthenticated && user && (
-        <Card background="tint" padding="sm" className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <Card background="tint" padding="sm" className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <CheckCircle2 className="w-5 h-5 text-[#F26522] shrink-0" />
-            <div className="text-sm">
+            <div className="text-sm min-w-0">
               Signed in as <strong className="text-[#111111]">{user.name}</strong>{' '}
               <Badge variant="orange" size="sm" className="ml-1">
                 {ROLE_LABELS[user.role]}
               </Badge>
             </div>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
             <Button
               variant="primary"
               size="small"
               onClick={() => navigate(getDashboardRouteForRole(user.role))}
+              className="flex-1 sm:flex-initial"
             >
               Open {ROLE_LABELS[user.role]} Dashboard
             </Button>
@@ -193,7 +194,7 @@ export const Login: React.FC = () => {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
         <Card padding="lg" className="lg:col-span-6">
           <div className="pb-5 mb-5 border-b border-[#E5E7EB]">
             <BrandLogo variant="prominent" />
@@ -341,7 +342,7 @@ export const Login: React.FC = () => {
               return (
                 <div
                   key={acc.role}
-                  className={`p-4 rounded-xl border transition-colors ${
+                  className={`p-3.5 sm:p-4 rounded-xl border transition-colors ${
                     isCurrent
                       ? 'border-[#F26522] bg-[#FFF3EC]/60'
                       : 'border-[#E5E7EB] bg-white hover:border-[#F26522]/70'
@@ -349,7 +350,7 @@ export const Login: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="orange" size="sm">
                           {ROLE_LABELS[acc.role]}
                         </Badge>
@@ -372,7 +373,7 @@ export const Login: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                  <div className="mt-3 flex flex-wrap items-center justify-stretch sm:justify-end gap-2">
                     <Button
                       variant="outline"
                       size="small"
@@ -382,6 +383,7 @@ export const Login: React.FC = () => {
                         setFieldErrors({});
                         setError('');
                       }}
+                      className="flex-1 sm:flex-initial"
                     >
                       Fill Credentials
                     </Button>
@@ -392,6 +394,7 @@ export const Login: React.FC = () => {
                       onClick={() => handleDemoLogin(acc.role)}
                       icon={<ArrowRight className="w-3.5 h-3.5" />}
                       iconPosition="right"
+                      className="flex-1 sm:flex-initial"
                     >
                       Login as {ROLE_LABELS[acc.role]}
                     </Button>

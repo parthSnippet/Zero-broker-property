@@ -62,10 +62,10 @@ export const ManageProperties: React.FC = () => {
     >
       <div className="space-y-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Listing Moderation Queue ({properties.length})
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Approving or rejecting a listing updates the Owner Dashboard and Public Marketplace immediately.
           </p>
         </div>
@@ -77,14 +77,14 @@ export const ManageProperties: React.FC = () => {
               padding="sm"
               className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 min-w-0">
                 <img
                   src={p.images[0]}
                   alt={p.title}
-                  className="w-24 h-20 rounded-lg object-cover shrink-0 bg-[#F7F7F5] border border-[#E5E7EB]"
+                  className="w-full sm:w-24 h-40 sm:h-20 rounded-lg object-cover shrink-0 bg-[#F7F7F5] border border-[#E5E7EB]"
                 />
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#6B7280]">
                     <span className="font-mono font-semibold text-[#F26522]">{p.id}</span>
                     <span>·</span>
                     <span>
@@ -106,7 +106,7 @@ export const ManageProperties: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
                 <Button
                   variant="primary"
                   size="small"

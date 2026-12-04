@@ -243,9 +243,9 @@ export const VerificationTasks: React.FC = () => {
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <h3 className="font-display text-base font-bold text-[#111111] flex items-center gap-2">
-                    <ClipboardCheck className="w-4 h-4 text-[#F26522]" />
+                    <ClipboardCheck className="w-4 h-4 text-[#F26522] shrink-0" />
                     On-Site Verification Checklist
                   </h3>
                   <span className="text-xs font-mono font-semibold text-[#F26522] tabular-nums">
@@ -310,7 +310,7 @@ export const VerificationTasks: React.FC = () => {
                   </div>
                 </div>
                 {activeVisit.photos.length > 0 ? (
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {activeVisit.photos.map((url, idx) => (
                       <img
                         key={`${url}-${idx}`}

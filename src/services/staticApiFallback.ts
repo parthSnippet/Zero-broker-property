@@ -2,16 +2,17 @@ import { DEMO_ACCOUNTS, STATIC_DEMO_OTP } from '../mock/demoAccounts';
 import { AuthUser } from '../types/auth';
 import { AnandLocality, UserRole } from '../types/marketplace';
 import {
+  normalizeIndianMobile10,
   sanitizeDigitsOnly,
   sanitizeText,
   validateAppealPayload,
   validateChatMessagePayload,
   validateContactPayload,
-  validateEmail,
-  validateEmailOtp,
   validateEnquiryPayload,
   validateFieldResultPayload,
   validateLoginPayload,
+  validateMobileNumber,
+  validateMobileOtp,
   validateModerationNotePayload,
   validatePropertyPayload,
   validateRegisterPayload,
@@ -29,12 +30,14 @@ interface StaticUserRecord {
   password: string;
 }
 
+const staticUsersByPhone = new Map<string, StaticUserRecord>();
 const staticUsersByEmail = new Map<string, StaticUserRecord>();
 const staticSessionByToken = new Map<string, AuthUser>();
-const staticVerifiedEmails = new Set<string>();
+const staticVerifiedPhones = new Set<string>();
 
 for (const acc of DEMO_ACCOUNTS) {
-  staticUsersByEmail.set(acc.email.toLowerCase(), {
+  const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(acc.phone), 10);
+  const record: StaticUserRecord = {
     password: acc.password,
     user: {
       id: acc.id,
@@ -46,7 +49,11 @@ for (const acc of DEMO_ACCOUNTS) {
       verificationLevel: acc.verificationLevel,
       title: acc.title,
     },
-  });
+  };
+  staticUsersByPhone.set(cleanedPhone, record);
+  if (record.user.email) {
+    staticUsersByEmail.set(record.user.email, record);
+  }
 }
 
 function createStaticToken(prefix: string): string {
@@ -91,45 +98,45 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
   }
 
   if (path === '/api/auth/send-otp' && upperMethod === 'POST') {
-    const email = typeof payload.email === 'string' ? payload.email : '';
-    const emailErr = validateEmail(email);
-    if (emailErr) {
-      return fail(400, emailErr, { email: emailErr });
+    const rawPhone = typeof payload.phone === 'string' ? payload.phone : '';
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(rawPhone), 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
+      return fail(400, phoneErr, { phone: phoneErr });
     }
-    const normalized = email.trim().toLowerCase();
-    staticVerifiedEmails.delete(normalized);
+    staticVerifiedPhones.delete(cleanedPhone);
     return succeed({
       success: true,
-      message: `Verification OTP sent to ${normalized}. Use demo code ${STATIC_DEMO_OTP}.`,
+      message: `Verification OTP sent to +91 ${cleanedPhone}. Use demo code ${STATIC_DEMO_OTP}.`,
     });
   }
 
   if (path === '/api/auth/verify-otp' && upperMethod === 'POST') {
-    const email = typeof payload.email === 'string' ? payload.email : '';
+    const rawPhone = typeof payload.phone === 'string' ? payload.phone : '';
     const otp = typeof payload.otp === 'string' ? payload.otp : '';
-    const emailErr = validateEmail(email);
-    if (emailErr) {
-      return fail(400, emailErr, { email: emailErr }, { valid: false });
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(rawPhone), 10);
+    const phoneErr = validateMobileNumber(cleanedPhone);
+    if (phoneErr) {
+      return fail(400, phoneErr, { phone: phoneErr }, { valid: false });
     }
-    const otpErr = validateEmailOtp(otp);
+    const otpErr = validateMobileOtp(otp);
     if (otpErr) {
-      return fail(400, otpErr, { emailOtp: otpErr }, { valid: false });
+      return fail(400, otpErr, { mobileOtp: otpErr }, { valid: false });
     }
     if (otp.trim() !== STATIC_DEMO_OTP) {
       return fail(
         400,
-        `Invalid Email OTP. Enter ${STATIC_DEMO_OTP}.`,
-        { emailOtp: `Invalid Email OTP. Enter ${STATIC_DEMO_OTP}.` },
+        `Invalid Mobile OTP. Enter ${STATIC_DEMO_OTP}.`,
+        { mobileOtp: `Invalid Mobile OTP. Enter ${STATIC_DEMO_OTP}.` },
         { valid: false }
       );
     }
-    const normalized = email.trim().toLowerCase();
-    staticVerifiedEmails.add(normalized);
+    staticVerifiedPhones.add(cleanedPhone);
     return succeed({
       success: true,
       valid: true,
-      message: `Email OTP ${STATIC_DEMO_OTP} verified successfully.`,
-      emailVerificationToken: `static-otp-${normalized}`,
+      message: `Mobile OTP ${STATIC_DEMO_OTP} verified successfully.`,
+      mobileVerificationToken: `static-otp-${cleanedPhone}`,
     });
   }
 
@@ -139,17 +146,18 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
       return fail(400, validation.error || 'Invalid registration data.', validation.fieldErrors);
     }
 
-    const normalizedEmail = String(payload.email).trim().toLowerCase();
-    const cleanedPhone = sanitizeDigitsOnly(String(payload.phone), 10);
+    const normalizedEmail =
+      typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(String(payload.phone)), 10);
     const verificationToken =
-      typeof payload.emailVerificationToken === 'string' ? payload.emailVerificationToken : '';
+      typeof payload.mobileVerificationToken === 'string' ? payload.mobileVerificationToken : '';
 
     if (
-      !staticVerifiedEmails.has(normalizedEmail) &&
-      verificationToken !== `static-otp-${normalizedEmail}`
+      !staticVerifiedPhones.has(cleanedPhone) &&
+      verificationToken !== `static-otp-${cleanedPhone}`
     ) {
-      return fail(403, 'Email verification with OTP is required before creating an account.', {
-        emailOtp: 'Email verification with OTP is required before creating an account.',
+      return fail(403, 'Mobile verification with OTP is required before creating an account.', {
+        mobileOtp: 'Mobile verification with OTP is required before creating an account.',
       });
     }
 
@@ -162,7 +170,15 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
       );
     }
 
-    if (staticUsersByEmail.has(normalizedEmail)) {
+    if (staticUsersByPhone.has(cleanedPhone)) {
+      return fail(
+        409,
+        'An account with this mobile number already exists. Please sign in instead.',
+        { phone: 'This mobile number is already registered.' }
+      );
+    }
+
+    if (normalizedEmail && staticUsersByEmail.has(normalizedEmail)) {
       return fail(409, 'An account with this email already exists. Please sign in instead.', {
         email: 'This email address is already registered.',
       });
@@ -184,11 +200,15 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
           : 'Property Seeker · Anand Resident',
     };
 
-    staticUsersByEmail.set(normalizedEmail, {
+    const newRecord: StaticUserRecord = {
       user,
       password: String(payload.password),
-    });
-    staticVerifiedEmails.delete(normalizedEmail);
+    };
+    staticUsersByPhone.set(cleanedPhone, newRecord);
+    if (normalizedEmail) {
+      staticUsersByEmail.set(normalizedEmail, newRecord);
+    }
+    staticVerifiedPhones.delete(cleanedPhone);
 
     const token = createStaticToken('static-session');
     staticSessionByToken.set(token, user);
@@ -201,12 +221,12 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
     if (!validation.valid) {
       return fail(400, validation.error || 'Invalid credentials.', validation.fieldErrors);
     }
-    const normalizedEmail = String(payload.email).trim().toLowerCase();
-    const record = staticUsersByEmail.get(normalizedEmail);
+    const cleanedPhone = sanitizeDigitsOnly(normalizeIndianMobile10(String(payload.phone)), 10);
+    const record = staticUsersByPhone.get(cleanedPhone);
     if (!record || record.password !== String(payload.password)) {
       return fail(
         401,
-        'Invalid email or password. Use one of the demo accounts listed on this page.'
+        'Invalid mobile number or password. Use one of the demo accounts listed on this page.'
       );
     }
     const token = createStaticToken('static-session');
@@ -217,7 +237,10 @@ export function handleStaticApiRequest<T = Record<string, unknown>>(
   if (path === '/api/auth/demo-login' && upperMethod === 'POST') {
     const role = payload.role as UserRole;
     const demoAcc = DEMO_ACCOUNTS.find((a) => a.role === role);
-    const record = demoAcc ? staticUsersByEmail.get(demoAcc.email.toLowerCase()) : undefined;
+    const cleanedPhone = demoAcc
+      ? sanitizeDigitsOnly(normalizeIndianMobile10(demoAcc.phone), 10)
+      : '';
+    const record = cleanedPhone ? staticUsersByPhone.get(cleanedPhone) : undefined;
     if (!record) {
       return fail(404, 'Selected demo role was not found.');
     }

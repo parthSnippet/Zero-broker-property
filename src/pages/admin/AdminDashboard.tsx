@@ -50,15 +50,15 @@ export const AdminDashboard: React.FC = () => {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
             Administration Dashboard
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Real-time ZERO BROKER PROPERTY operations metrics across listings, moderation queues, enquiries, and field verification.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: 'Total Properties', value: stats.totalProperties, to: '/admin/properties' },
             { label: 'Pending / Review Queue', value: stats.pendingListingsCount, to: '/admin/properties' },
@@ -69,19 +69,19 @@ export const AdminDashboard: React.FC = () => {
               key={k.label}
               type="button"
               onClick={() => navigate(k.to)}
-              className="text-left bg-white border border-[#E5E7EB] rounded-xl p-5 hover:border-[#F26522] transition-colors"
+              className="text-left bg-white border border-[#E5E7EB] rounded-xl p-3.5 sm:p-5 hover:border-[#F26522] transition-colors min-w-0"
             >
               <div className="text-xs font-medium text-[#6B7280]">{k.label}</div>
-              <div className="mt-2 font-display text-3xl font-bold text-[#F26522] tabular-nums">
+              <div className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-3xl font-bold text-[#F26522] tabular-nums">
                 {k.value}
               </div>
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           <Card padding="md">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="font-display text-base font-bold text-[#111111]">
                 Moderation Attention Needed
               </h2>
@@ -99,9 +99,9 @@ export const AdminDashboard: React.FC = () => {
                 {pendingListings.map((p) => (
                   <div
                     key={p.id}
-                    className="p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex items-center justify-between gap-3"
+                    className="p-3 sm:p-3.5 rounded-lg bg-[#F7F7F5] border border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-xs font-mono font-semibold text-[#F26522]">{p.id}</div>
                       <div className="text-sm font-semibold text-[#111111]">{p.title}</div>
                     </div>
@@ -113,7 +113,7 @@ export const AdminDashboard: React.FC = () => {
           </Card>
 
           <Card padding="md">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="font-display text-base font-bold text-[#111111]">
                 Latest Audit Activity
               </h2>
@@ -126,7 +126,7 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <div className="space-y-2.5">
               {auditLogs.slice(0, 5).map((log) => (
-                <div key={log.id} className="text-xs pb-2.5 border-b border-[#E5E7EB] last:border-b-0">
+                <div key={log.id} className="text-xs pb-2.5 border-b border-[#E5E7EB] last:border-b-0 break-words">
                   <div className="font-semibold text-[#111111]">{log.action}</div>
                   <div className="text-[#6B7280] mt-0.5">
                     {log.target} · {log.actor} · {log.timestamp}

@@ -55,10 +55,10 @@ export const MyProperties: React.FC = () => {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#111111]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
               My Properties ({ownerListings.length})
             </h1>
-            <p className="text-sm text-[#6B7280] mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Manage your zero-brokerage listings, verification levels, and moderation feedback.
             </p>
           </div>
@@ -86,7 +86,7 @@ export const MyProperties: React.FC = () => {
               key: 'property',
               header: 'Property',
               render: (p) => (
-                <div className="flex items-center gap-3 min-w-[220px]">
+                <div className="flex items-center gap-3 min-w-[190px] sm:min-w-[220px]">
                   <img
                     src={p.images[0]}
                     alt={p.title}
