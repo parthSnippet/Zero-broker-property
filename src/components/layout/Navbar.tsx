@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, LayoutDashboard, LogOut, Menu, User, X } from 'lucide-react';
+import { ArrowRight, Check, LayoutDashboard, LogOut, Menu, User, X } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useLanguage } from '../../context/LanguageContext';
 import { getDashboardRouteForRole, ROLE_LABELS } from '../../routes/routeConfig';
@@ -12,10 +12,38 @@ import { Badge } from '../common/Badge';
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileHintDismissed, setMobileHintDismissed] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
   const { t } = useLanguage();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [mobileOpen]);
 
   const navLinks = [
     { label: t.nav.browse, to: '/browse' },
@@ -131,14 +159,109 @@ export const Navbar: React.FC = () => {
 
           <LanguageSwitcher />
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation menu"
-            className="md:hidden h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-lg border border-[#E5E7EB] text-[#111111] hover:bg-[#F7F7F5] active:scale-95 transition-all duration-150 shrink-0"
-          >
-            {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
-          </button>
+          <div ref={mobileMenuRef} className="relative md:hidden shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={mobileOpen}
+              aria-label="Toggle navigation menu"
+              className={`h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-lg border active:scale-95 transition-all duration-150 cursor-pointer ${
+                mobileOpen
+                  ? 'border-[#F26522] bg-[#FFF3EC] text-[#F26522]'
+                  : 'border-[#E5E7EB] bg-white text-[#111111] hover:border-[#F26522] hover:text-[#F26522]'
+              }`}
+            >
+              {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
+            </button>
+
+            {mobileOpen && (
+              <div
+                role="menu"
+                aria-label="Mobile navigation menu"
+                className="absolute right-0 mt-1.5 w-60 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-5rem)] overflow-y-auto rounded-xl border border-[#E5E7EB] bg-white shadow-lg p-1.5 z-50 animate-zbp-drawer-in"
+              >
+                <div className="px-2.5 py-1 text-[11px] font-medium text-[#6B7280]">
+                  Navigation
+                </div>
+
+                {navLinks.map((item) => {
+                  const isActive = location.pathname === item.to;
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      role="menuitem"
+                      onClick={() => setMobileOpen(false)}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs transition-colors duration-150 ${
+                        isActive
+                          ? 'bg-[#FFF3EC] text-[#F26522] font-semibold'
+                          : 'text-[#111111] hover:bg-[#F7F7F5]'
+                      }`}
+                    >
+                      <span className="truncate">{item.label}</span>
+                      {isActive && <Check className="w-3.5 h-3.5 text-[#F26522] shrink-0" />}
+                    </Link>
+                  );
+                })}
+
+                <div className="my-1.5 border-t border-[#E5E7EB]" />
+
+                <div className="space-y-1.5 px-1 pb-1">
+                  {isAuthenticated && user ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg bg-[#F7F7F5] text-xs font-semibold text-[#111111]">
+                        <span className="truncate">{user.name}</span>
+                        <Badge variant="orange" size="sm">
+                          {ROLE_LABELS[user.role]}
+                        </Badge>
+                      </div>
+                      <Link
+                        to={getDashboardRouteForRole(user.role)}
+                        role="menuitem"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-[#F26522]/40 bg-[#FFF3EC] text-[#F26522] text-xs font-semibold hover:bg-[#F26522] hover:text-white transition-colors"
+                      >
+                        <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{t.nav.goToManagement}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="w-full flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#111111] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t.nav.logout}</span>
+                      </button>
+                    </>
+                  ) : (
+                    <Link
+                      to="/login"
+                      role="menuitem"
+                      onClick={() => setMobileOpen(false)}
+                      className={`block py-2 px-2.5 rounded-lg border text-xs font-semibold text-center transition-colors ${
+                        location.pathname === '/login'
+                          ? 'border-[#F26522] text-[#F26522] bg-[#FFF3EC]'
+                          : 'border-[#E5E7EB] text-[#111111] hover:bg-[#F7F7F5]'
+                      }`}
+                    >
+                      {t.nav.login}
+                    </Link>
+                  )}
+
+                  <Link
+                    to={listPropertyTarget}
+                    role="menuitem"
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-2 px-2.5 rounded-lg text-xs font-semibold bg-[#F26522] text-white text-center hover:bg-[#D95316] transition-colors"
+                  >
+                    {t.nav.listPropertyMobile}
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -160,74 +283,6 @@ export const Navbar: React.FC = () => {
           >
             <X className="w-3.5 h-3.5" />
           </button>
-        </div>
-      )}
-
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[#E5E7EB] bg-white zbp-container py-4 space-y-2 animate-zbp-drawer-in">
-          {navLinks.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setMobileOpen(false)}
-              className={`block py-2.5 px-3 rounded-lg text-sm font-medium ${
-                location.pathname === item.to
-                  ? 'bg-[#FFF3EC] text-[#F26522] font-semibold'
-                  : 'text-[#111111] hover:bg-[#F7F7F5]'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <div className="pt-2 border-t border-[#E5E7EB] space-y-2">
-            {isAuthenticated && user ? (
-              <>
-                <div className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#F7F7F5] text-sm font-semibold text-[#111111]">
-                  <span className="truncate">{user.name}</span>
-                  <Badge variant="orange" size="sm">
-                    {ROLE_LABELS[user.role]}
-                  </Badge>
-                </div>
-                <Link
-                  to={getDashboardRouteForRole(user.role)}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-[#F26522]/40 bg-[#FFF3EC] text-[#F26522] text-sm font-semibold hover:bg-[#F26522] hover:text-white transition-colors"
-                >
-                  <LayoutDashboard className="w-4 h-4" />
-                  <span>{t.nav.goToManagement}</span>
-                </Link>
-                <Button
-                  variant="outline"
-                  fullWidth
-                  onClick={handleLogout}
-                  icon={<LogOut className="w-4 h-4" />}
-                >
-                  {t.nav.logout}
-                </Button>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                onClick={() => setMobileOpen(false)}
-                className={`block py-2.5 px-3 rounded-lg border text-sm font-semibold text-center ${
-                  location.pathname === '/login'
-                    ? 'border-[#F26522] text-[#F26522] bg-[#FFF3EC]'
-                    : 'border-[#E5E7EB] text-[#111111]'
-                }`}
-              >
-                {t.nav.login}
-              </Link>
-            )}
-
-            <Link
-              to={listPropertyTarget}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-3 rounded-lg text-sm font-semibold bg-[#F26522] text-white text-center"
-            >
-              {t.nav.listPropertyMobile}
-            </Link>
-          </div>
         </div>
       )}
     </header>
