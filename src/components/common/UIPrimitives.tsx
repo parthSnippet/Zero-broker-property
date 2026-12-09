@@ -22,7 +22,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
         <img
           src={BRAND_LOGO_MOBILE_PATH}
           alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
-          width={310}
+          width={304}
           height={78}
           decoding="async"
           className="block sm:hidden h-9 min-[360px]:h-10 min-[400px]:h-11 w-auto max-w-full object-contain object-left"
@@ -30,7 +30,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
         <img
           src={BRAND_LOGO_DESKTOP_PATH}
           alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
-          width={336}
+          width={324}
           height={78}
           decoding="async"
           className="hidden sm:block h-12 lg:h-[52px] w-auto max-w-[235px] object-contain shrink-0"
@@ -45,7 +45,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
         <img
           src={BRAND_LOGO_DESKTOP_PATH}
           alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
-          width={336}
+          width={324}
           height={78}
           decoding="async"
           className="h-9 sm:h-12 w-auto max-w-[180px] sm:max-w-[218px] object-contain shrink-0"
@@ -59,7 +59,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
       <img
         src={BRAND_LOGO_FULL_PATH}
         alt="ZERO BROKER PROPERTY — Buy | Sell | Rent"
-        width={336}
+        width={324}
         height={82}
         decoding="async"
         className="h-11 sm:h-16 w-auto max-w-[210px] sm:max-w-[280px] object-contain shrink-0"
